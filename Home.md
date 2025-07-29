@@ -34,19 +34,19 @@ Welcome to the EduLite Community Wiki! This wiki serves as our single source of 
 - [Code Review Process](Development-Code-Review) - How we maintain code quality
 
 ### 🚀 Getting Started
-- [Your First 30 Minutes](Getting-Started/Quick-Start) - Get EduLite running locally
-- [Your First Contribution](Getting-Started/First-Contribution) - Step-by-step PR guide
-- [Frontend Developer Onboarding](Getting-Started/Frontend) - React & UI development
-- [Backend Developer Onboarding](Getting-Started/Backend) - Django & API development
-- [Designer Onboarding](Getting-Started/Design) - UI/UX contribution guide
-- [QA Engineer Onboarding](Getting-Started/QA) - Testing and quality assurance
+- [Your First 30 Minutes](Getting-Started-Quick-Start) - Get EduLite running locally
+- [Your First Contribution](Getting-Started-First-Contribution) - Step-by-step PR guide
+- [Frontend Developer Onboarding](Getting-Started-Frontend) - React & UI development
+- [Backend Developer Onboarding](Getting-Started-Backend) - Django & API development
+- [Designer Onboarding](Getting-Started-Design) - UI/UX contribution guide
+- [QA Engineer Onboarding](Getting-Started-QA) - Testing and quality assurance
 
 ### 📋 Community Values & Guidelines
-- [EduLite Core Values](Community/Community-Values) - Fair, Open, and Free in action
-- [Communication Guidelines](Community/Communication) - Discord etiquette & async collaboration
-- [Decision Making Process](Community/Decision-Making) - How we build consensus
-- [Conflict Resolution](Community/Conflict-Resolution) - Handling disagreements constructively
-- [Recognition & Celebrations](Community/Recognition-Wall) - Honoring value champions
+- [EduLite Core Values](Community-Values) - Fair, Open, and Free in action
+- [Communication Guidelines](Community-Communication) - Discord etiquette & async collaboration
+- [Decision Making Process](Community-Decision-Making) - How we build consensus
+- [Conflict Resolution](Community-Conflict-Resolution) - Handling disagreements constructively
+- [Recognition & Celebrations](Community-Recognition-Wall) - Honoring value champions
 
 ### 🔧 Technical Documentation
 - [Architecture Overview](Technical/Architecture) - System design and decisions
