@@ -22,16 +22,16 @@ Welcome to the EduLite Community Wiki! This wiki serves as our single source of 
 ### 👥 Team Directory
 - [Core Team Members](Team-Directory) - Meet the people behind EduLite
 - [Expertise Directory](Team-Directory#expertise) - Find help by skill area
-- [Contributor Recognition](Community/Recognition-Wall) - Celebrating our amazing contributors
+- [Contributor Recognition](Community-Recognition-Wall) - Celebrating our amazing contributors
 - [How to Contact Us](Team-Directory#contact) - Get help from the right person
 
 ### 🛠️ Development Guide
-- [Coding Standards](Development/Coding-Standards) - Write consistent, quality code
-- [Technical Writing Standards](Documentation/Writing-Standards) - Write easy-to-consume Documentation
-- [Git Workflow](Development/Git-Workflow) - Branching and collaboration strategy
-- [Testing Guidelines](Development/Testing) - Ensure code quality and reliability
-- [Performance Testing Framework](Development/Performance-Testing) - Our custom testing tools
-- [Code Review Process](Development/Code-Review) - How we maintain code quality
+- [Coding Standards](Development-Coding-Standards) - Write consistent, quality code
+- [Technical Writing Standards](Documentation-Writing-Standards) - Write easy-to-consume Documentation
+- [Git Workflow](Development-Git-Workflow) - Branching and collaboration strategy
+- [Testing Guidelines](Development-Testing) - Ensure code quality and reliability
+- [Performance Testing Framework](Development-Performance-Testing) - Our custom testing tools
+- [Code Review Process](Development-Code-Review) - How we maintain code quality
 
 ### 🚀 Getting Started
 - [Your First 30 Minutes](Getting-Started/Quick-Start) - Get EduLite running locally
