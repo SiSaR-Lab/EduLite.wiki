@@ -593,4 +593,4 @@ Remember: Every API endpoint you build helps students learn better. Your code li
 
 *Welcome to the backend team! We're excited to see what you'll build.* 🚀
 
-> 💚 **"The best code is not just functional, it's accessible. When we build for 2G networks and old devices, we build for everyone."**
+> 💚 **The best code is not just functional, it's accessible. When we build for 2G networks and old devices, we build for everyone.**
