@@ -19,20 +19,6 @@ Welcome to the EduLite Community Wiki! This wiki serves as our single source of 
 - [Community Announcements](Community-Announcements) - Latest updates and important news
 - [Roadmap](Vision-Roadmap) - What we're building next
 
-### 👥 Team Directory
-- [Core Team Members](Team-Directory) - Meet the people behind EduLite
-- [Expertise Directory](Team-Directory#expertise) - Find help by skill area
-- [Contributor Recognition](Community-Recognition-Wall) - Celebrating our amazing contributors
-- [How to Contact Us](Team-Directory#contact) - Get help from the right person
-
-### 🛠️ Development Guide
-- [Coding Standards](Development-Coding-Standards) - Write consistent, quality code
-- [Technical Writing Standards](Documentation-Writing-Standards) - Write easy-to-consume Documentation
-- [Git Workflow](Development-Git-Workflow) - Branching and collaboration strategy
-- [Testing Guidelines](Development-Testing) - Ensure code quality and reliability
-- [Performance Testing Framework](Development-Performance-Testing) - Our custom testing tools
-- [Code Review Process](Development-Code-Review) - How we maintain code quality
-
 ### 🚀 Getting Started
 - [Your First 30 Minutes](Getting-Started-Quick-Start) - Get EduLite running locally
 - [Your First Contribution](Getting-Started-First-Contribution) - Step-by-step PR guide
@@ -40,6 +26,21 @@ Welcome to the EduLite Community Wiki! This wiki serves as our single source of 
 - [Backend Developer Onboarding](Getting-Started-Backend) - Django & API development
 - [Designer Onboarding](Getting-Started-Design) - UI/UX contribution guide
 - [QA Engineer Onboarding](Getting-Started-QA) - Testing and quality assurance
+
+### 👥 Team Directory (TODO: FILL THESE SECTIONS)
+- [Core Team Members](Team-Directory) - Meet the people behind EduLite
+- [Expertise Directory](Team-Directory#expertise) - Find help by skill area
+- [Contributor Recognition](Community-Recognition-Wall) - Celebrating our amazing contributors
+- [How to Contact Us](Team-Directory#contact) - Get help from the right person
+
+### 🛠️ Development Guide
+- [Coding Standards Backend](Development-Coding-Standards-Backend) - Write consistent, quality code (Python/Django)
+- [Coding Standards Frontend](Development-Coding-Standards-Frontend) - Write consistent, quality code (JavaScript/React)
+- [Technical Writing Standards](Documentation-Writing-Standards) - Write easy-to-consume Documentation
+- [Git Workflow](Development-Git-Workflow) - Branching and collaboration strategy
+- [Testing Guidelines](Development-Testing) - Ensure code quality and reliability
+- [Performance Testing Framework](Development-Performance-Testing) - Our custom testing tools
+- [Code Review Process](Development-Code-Review) - How we maintain code quality
 
 ### 📋 Community Values & Guidelines
 - [EduLite Core Values](Community-Values) - Fair, Open, and Free in action
