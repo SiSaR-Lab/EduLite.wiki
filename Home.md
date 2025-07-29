@@ -16,8 +16,8 @@ Welcome to the EduLite Community Wiki! This wiki serves as our single source of 
 
 ### 🏠 Home & Welcome
 - [Project Vision & Mission](Vision-Mission) - Why EduLite exists and where we're heading
-- [Community Announcements](Announcements) - Latest updates and important news
-- [Roadmap](Roadmap) - What we're building next
+- [Community Announcements](Community-Announcements) - Latest updates and important news
+- [Roadmap](Vision-Roadmap) - What we're building next
 
 ### 👥 Team Directory
 - [Core Team Members](Team-Directory) - Meet the people behind EduLite
