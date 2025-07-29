@@ -10,7 +10,7 @@ Welcome to the EduLite Community Wiki! This wiki serves as our single source of 
 - 🌍 **Open** - Our code, our processes, and our decision-making are transparent and accessible to all
 - 📚 **Free** - Education should be free and accessible, just like our platform and our community
 
-[Learn more about our values and how we live by them →](Community-Community-Values)
+[Learn more about our values and how we live by them →](Community-Values)
 
 ## 🚀 Quick Navigation
 
