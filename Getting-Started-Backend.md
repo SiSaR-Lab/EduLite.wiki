@@ -559,10 +559,10 @@ class ChatConsumer(AsyncWebsocketConsumer):
 Add validation for study group size
 
 **What I tried:**
-```python
+``python
 if len(members) > 50:
     raise ValidationError("Too many members")
-```
+``
 
 **Error I'm getting:**
 ValidationError not being caught
