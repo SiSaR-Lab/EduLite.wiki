@@ -90,6 +90,7 @@ We welcome **everyone** – beginner or expert! Here's how to start:
 
 > 📅 **Latest Updates**
 > - Wiki launch - Centralizing our documentation! [GitHub Discussion](https://github.com/ibrahim-sisar/EduLite/discussions/137)
+> - DRF Spectacular Auto Documentation - Adopting new Documentation Standards for our API [GitHub Discussion](https://github.com/ibrahim-sisar/EduLite/discussions/132)
 
 ## 🌍 Our Global Community
 
