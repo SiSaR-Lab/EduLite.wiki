@@ -2,7 +2,7 @@
 
 > **Clear, consistent code that works everywhere - from high-speed servers to 2G connections**
 
-## 🎯 Why These Standards Matter
+## Why These Standards Matter
 
 In a project serving students from Palestine to Nigeria, from Sudan to Canada, our backend code must be:
 
@@ -31,7 +31,7 @@ In a project serving students from Palestine to Nigeria, from Sudan to Canada, o
 
 ---
 
-## 🌟 General Guidelines
+## General Guidelines
 
 ### Code Organization
 
@@ -107,7 +107,7 @@ from rest_framework.views import APIView
 
 ---
 
-## 🏗️ Django App Structure
+## Django App Structure
 
 ### Standard App Layout
 
@@ -146,7 +146,7 @@ users/                          # App directory
 
 ---
 
-## 🎯 Views
+## Views
 
 ### Base View Pattern
 
@@ -251,7 +251,7 @@ class SendFriendRequestView(UsersAppBaseAPIView):
 
 ---
 
-## 📊 Models
+## Models
 
 ### Model Structure
 
@@ -409,7 +409,7 @@ OCCUPATION_CHOICES = load_choices_from_json("occupations.json")
 
 ---
 
-## 🔄 Serializers
+## Serializers
 
 ### Serializer Patterns
 
@@ -555,7 +555,7 @@ class UserRegistrationSerializer(serializers.ModelSerializer):
 
 ---
 
-## 💡 Business Logic
+## Business Logic
 
 ### Logic Extraction Pattern
 
@@ -653,15 +653,15 @@ def are_already_friends(user1: User, user2: User) -> bool:
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ### Test Organization
 
 ```
 users/tests/
 ├── __init__.py
-├── test_UserListView.py          # One file per view
-├── test_UserProfile.py           # Model tests
+├── views/                        # One file per view
+├── models/                       # Model tests
 ├── functions/                    # Logic tests
 │   ├── test_friend_request_logic.py
 │   └── test_notification_logic.py
@@ -778,7 +778,7 @@ class SendFriendRequestViewTest(TestCase):
 
 ---
 
-## 🌐 API Design
+## API Design
 
 ### RESTful Patterns
 
@@ -958,7 +958,7 @@ stats = User.objects.aggregate(
 
 ---
 
-## 🔒 Security
+## Security
 
 ### Authentication & Permissions
 
@@ -1048,49 +1048,6 @@ class MessageSerializer(serializers.ModelSerializer):
         return value
 ```
 
-### Rate Limiting
-
-```python
-from django.core.cache import cache
-from rest_framework.exceptions import Throttled
-
-
-def rate_limit(max_requests: int, window: int):
-    """
-    Simple rate limiting decorator.
-    
-    Args:
-        max_requests: Maximum requests allowed
-        window: Time window in seconds
-    """
-    def decorator(func):
-        def wrapper(self, request, *args, **kwargs):
-            # Create key based on user and endpoint
-            key = f"rate_limit:{request.user.id}:{request.path}"
-            
-            # Get current count
-            count = cache.get(key, 0)
-            
-            if count >= max_requests:
-                raise Throttled(
-                    detail=f"Please wait {window} seconds before trying again"
-                )
-            
-            # Increment counter
-            cache.set(key, count + 1, window)
-            
-            return func(self, request, *args, **kwargs)
-        return wrapper
-    return decorator
-
-
-class SendMessageView(APIView):
-    @rate_limit(max_requests=10, window=60)  # 10 messages per minute
-    def post(self, request):
-        # Message sending logic
-        pass
-```
-
 ---
 
 ## 📝 Documentation
@@ -1102,25 +1059,25 @@ class SendMessageView(APIView):
 ```python
 def calculate_study_streak(user: User, timezone: str = 'UTC') -> int:
     """
-    Calculate user's consecutive study days.
+    Calculate user's consecutive study days. (One-liner)
     
     Counts consecutive days where user had active study sessions.
-    Resets if user misses a day.
+    Resets if user misses a day. (Multi-line if necessary)
     
-    Args:
+    Args: (Must be included!)
         user: User object to calculate streak for
         timezone: User's timezone (default: UTC)
     
-    Returns:
+    Returns: (Must be included!)
         Number of consecutive study days
     
-    Example:
+    Example: (Optional, include only when necessary)
         >>> user = User.objects.get(username='student1')
         >>> streak = calculate_study_streak(user, 'Asia/Gaza')
         >>> print(f"You've studied {streak} days in a row!")
         You've studied 15 days in a row!
     
-    Note:
+    Note: (Also Optional, include only when necessary)
         Timezone-aware to handle global users correctly.
         A 'study day' requires at least 30 minutes of activity.
     """
@@ -1192,7 +1149,7 @@ SESSION_COOKIE_AGE = 30 * 24 * 60 * 60  # 30 days
 
 ---
 
-## 🎯 Summary
+## Summary
 
 Following these standards ensures:
 
