@@ -25,7 +25,7 @@ Today marks a major milestone! We've launched the EduLite Community Wiki as our 
 
 #### 📚 DRF Spectacular Auto Documentation - New API Standards
 **Date**: July 26, 2025  
-**Discussion**: [GitHub Discussion](https://github.com/ibrahim-sisar/EduLite/discussions)
+**Discussion**: [GitHub Discussion](https://github.com/ibrahim-sisar/EduLite/discussions/132)
 
 We've adopted DRF Spectacular for automatic API documentation generation! This brings professional-grade documentation standards to our Django REST Framework APIs.
 
