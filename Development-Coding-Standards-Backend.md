@@ -863,7 +863,7 @@ class OptimizedUserSerializer(serializers.ModelSerializer):
 
 ---
 
-## ⚡ Performance
+## Performance
 
 ### Database Optimization
 
