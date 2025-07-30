@@ -29,7 +29,7 @@ As a backend developer for EduLite, you'll create:
 
 ### Quick Setup Check
 
-Already did the [Quick Start](Quick-Start)? Skip to [Understanding the Architecture](#understanding-the-architecture)!
+Already did the [Quick Start](Getting-Started-Quick-Start)
 
 **Need setup?** Follow these steps:
 
