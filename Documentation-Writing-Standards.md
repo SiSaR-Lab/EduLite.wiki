@@ -367,29 +367,6 @@ You can customize each assignment:
 
 ---
 
-## 📊 Quality Metrics
-
-### Documentation Health Indicators
-
-Track these monthly:
-
-**Accessibility**:
-- New contributor success rate (can they contribute in first week?)
-- Non-English speaker contributions
-- Support questions answered by docs
-
-**Clarity**:
-- Average sentence length (<20 words)
-- Passive voice usage (<10%)
-- Translation accuracy scores
-
-**Inclusivity**:
-- Contributor diversity
-- Language versions available
-- Accessibility compliance
-
----
-
 ## 🛠️ Tools and Resources
 
 ### Recommended Tools
