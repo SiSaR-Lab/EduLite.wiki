@@ -11,7 +11,7 @@ In a project serving students from Palestine to Nigeria, from Sudan to Canada, c
 - **Limited Resources**: Clear docs reduce confusion when internet time is precious
 - **Educational Impact**: Every confused contributor is one less person helping students
 
-**Our Goal**: Write documentation so clear that a student anywhere with basic English can contribute alongside a senior developer in Toronto.
+**Our Goal**: Write documentation so clear that a student anywhere with basic English can contribute and learn alongside experienced Senior Developers.
 
 ---
 
