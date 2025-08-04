@@ -462,7 +462,7 @@ choices architecture, and comprehensive unit tests.
 
 ---
 
-## 👀 Code Reviews
+## Code Reviews
 
 ### For Authors
 
