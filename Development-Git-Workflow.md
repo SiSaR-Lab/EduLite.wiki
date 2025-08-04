@@ -25,7 +25,7 @@ Our Git workflow ensures:
 
 ---
 
-## 🔄 Workflow Overview
+## Workflow Overview
 
 ### The EduLite Flow
 
@@ -63,7 +63,7 @@ git push origin issue/123-add-study-timer
 
 ---
 
-## 🔍 Finding Work
+## Finding Work
 
 ### Where to Look
 
@@ -138,7 +138,7 @@ Create a timer component that:
 
 ---
 
-## 🎯 Claiming Issues
+## Claiming Issues
 
 ### The Claiming Process
 
@@ -180,7 +180,7 @@ If no activity for 7 days:
 
 ---
 
-## 🌿 Branch Management
+## Branch Management
 
 ### Branch Naming Convention
 
@@ -348,7 +348,7 @@ git push origin your-branch-name         # Then push the rest
 
 ---
 
-## 🚀 Pull Requests
+## Pull Requests
 
 ### Creating a Great PR
 
@@ -548,7 +548,7 @@ loses connection during this operation?"
 
 ---
 
-## 🚀 Advanced Workflows
+## Advanced Workflows
 
 ### Working with META Issues
 
@@ -627,7 +627,7 @@ git push origin feat/dependent-feature
 
 ---
 
-## 📚 Resources
+## Resources
 
 ### Git Commands Cheat Sheet
 
@@ -672,7 +672,7 @@ git remote prune origin      # Clean up deleted remote branches
 
 ---
 
-## 🎯 Summary
+## Summary
 
 Our Git workflow is designed to:
 - Be inclusive of all skill levels
