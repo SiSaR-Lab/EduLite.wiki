@@ -294,41 +294,6 @@ Students can connect with classmates through friend requests.
 
 ---
 
-## 🤝 Inclusive Language Guidelines
-
-### Use Welcoming Language
-
-```markdown
-❌ "Developers must configure..." (excludes non-developers)
-✅ "To set this up, configure..." (anyone can do it)
-
-❌ "Any competent programmer knows..." (gatekeeping)
-✅ "Here's how this works..." (welcoming)
-
-❌ "This is trivial to implement" (dismissive)
-✅ "This takes just a few steps" (encouraging)
-```
-
-### Gender-Neutral Language
-
-```markdown
-❌ "The user should update his settings"
-✅ "Users should update their settings"
-✅ "You should update your settings"
-```
-
-### Ability-Inclusive Language
-
-```markdown
-❌ "Click the red button"
-✅ "Click the 'Submit' button (red)"
-
-❌ "As you can see in the diagram"
-✅ "The diagram shows" or "As shown in the diagram"
-```
-
----
-
 ## 🔄 Translation Best Practices
 
 ### Write for Machine Translation
