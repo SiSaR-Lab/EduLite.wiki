@@ -305,7 +305,15 @@ class RegistrationFlowTest(TransactionTestCase):
 
 ### Mercury Framework Overview
 
+https://github.com/80-20-Human-In-The-Loop/Django-Mercury-Performance-Testing
+
 We use the **Django Mercury Performance Testing Framework** for identifying and preventing performance issues.
+
+A note from the creator:
+
+> This library was created custom for EduLite after I saw a special need. This project needed a way to easily test performance, but it also needed a way to teach about Django performance best practices. If we truly want EduLite to be Open to all, I wanted to make sure that our performance testing tool could also teach, so we can have a variety of skill levels join our team, from beginner to expert! To an expert, this tool should be fast and useful, for beginners, it should guide you with the patience of a good teacher.
+
+> I wanted to turn the act of contributing to EduLite into an educational experience itself. Ideally, if a beginner comes to contribute on our project, they should learn A LOT, and feel like they have grown as a developer.
 
 ```bash
 pip install django-mercury-performance==0.0.4
@@ -801,149 +809,6 @@ def test_invalid_input_handling(self):
     self.assertEqual(response.status_code, 400)
     self.assertIn('username', response.data)
     self.assertIn('email', response.data)
-```
-
-### 6. Performance Test Patterns
-
-```python
-class PerformancePatterns(DjangoPerformanceAPITestCase):
-    """Common performance testing patterns."""
-    
-    def test_pagination_performance(self):
-        """Pagination should maintain performance with large datasets."""
-        # Create large dataset
-        users = [User(username=f'user_{i}') for i in range(1000)]
-        User.objects.bulk_create(users)
-        
-        with monitor_django_view("paginated_list") as monitor:
-            # First page should be fast regardless of total count
-            response = self.client.get('/api/users/?page=1')
-        
-        self.assertResponseTimeLess(monitor.metrics, 100)
-        self.assertQueriesLess(monitor.metrics, 5)
-    
-    def test_n_plus_one_prevention(self):
-        """Check for N+1 query problems."""
-        # Create related data
-        for i in range(10):
-            user = User.objects.create_user(f'user_{i}')
-            user.profile.friends.add(*User.objects.all()[:5])
-        
-        with monitor_django_view("user_list_with_friends") as monitor:
-            response = self.client.get('/api/users/')
-        
-        # Should use select_related/prefetch_related
-        self.assertNoNPlusOneQueries(monitor.metrics)
-```
-
----
-
-## Mercury Framework
-
-### Installation and Setup
-
-```python
-# settings.py
-import sys
-
-# Educational Test Runner via django-mercury-performance
-if '--edu' in sys.argv:
-    TEST_RUNNER = 'django_mercury.test_runner.EducationalTestRunner'
-    sys.argv.remove('--edu')
-```
-
-### Mercury Dashboard
-
-When using DjangoMercuryAPITestCase with verbose_reporting=True:
-
-```
-================================================================================
-MERCURY PERFORMANCE REPORT - UserSearchView
-================================================================================
-
-📊 METRICS SUMMARY
-├── Response Time: 45ms (✅ GOOD)
-├── Database Queries: 122 (❌ EXCESSIVE)
-├── Memory Usage: 12MB (✅ GOOD)
-└── Performance Grade: D
-
-⚠️  N+1 QUERY DETECTED
-Location: UserSerializer.get_friends_count()
-Problem: Accessing related model in loop
-Solution: Use prefetch_related('friends') in queryset
-
-📈 QUERY ANALYSIS
-├── SELECT users: 1 query
-├── SELECT profiles: 121 queries (N+1 ISSUE)
-└── Total: 122 queries
-
-💡 RECOMMENDATIONS
-1. Add select_related('profile') to User queryset
-2. Use prefetch_related('friends') for M2M relationships
-3. Consider using only() to limit fields selected
-
-================================================================================
-```
-
-### Writing Mercury Tests
-
-```python
-# users/tests/performance/mercury_demo.py
-
-from django_mercury import DjangoMercuryAPITestCase
-
-class MercuryDemoTest(DjangoMercuryAPITestCase):
-    """
-    Demonstration of Mercury capabilities.
-    Run with: python manage.py test users.tests.performance.mercury_demo
-    """
-    
-    @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
-        
-        # Full Mercury configuration
-        cls.configure_mercury(
-            enabled=True,
-            
-            # Monitoring options
-            monitor_requests=True,
-            monitor_queries=True,
-            monitor_cache=True,
-            monitor_signals=True,
-            
-            # Reporting options
-            auto_scoring=True,
-            verbose_reporting=True,
-            educational_guidance=True,
-            
-            # Analysis options
-            detect_n_plus_one=True,
-            suggest_indexes=True,
-            analyze_similar_queries=True,
-        )
-        
-        # Performance thresholds
-        cls.set_performance_thresholds({
-            'response_time_ms': 100,
-            'query_count_max': 10,
-            'similar_query_max': 3,
-            'memory_overhead_mb': 30,
-            'cache_hit_ratio_min': 0.8,
-        })
-    
-    def test_comprehensive_analysis(self):
-        """Mercury will analyze everything about this request."""
-        response = self.client.get('/api/users/')
-        
-        # Mercury automatically:
-        # - Counts queries
-        # - Measures response time
-        # - Tracks memory usage
-        # - Detects N+1 queries
-        # - Suggests optimizations
-        # - Grades performance (A-F)
-        # - Provides educational feedback
 ```
 
 ---
