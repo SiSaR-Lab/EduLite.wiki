@@ -88,9 +88,6 @@ python manage.py test users.tests.performance
 
 # Run all tests for an app
 python manage.py test users
-
-# Run with educational mode (Mercury)
-python manage.py test --edu
 ```
 
 ---
