@@ -8,8 +8,6 @@
 - [🌟 First Contribution](Getting-Started-First-Contribution)
 - [⚛️ Frontend Guide](Getting-Started-Frontend)
 - [🔧 Backend Guide](Getting-Started-Backend)
-- [🎨 Design Guide](Getting-Started-Design)
-- [✅ QA Guide](Getting-Started-QA)
 
 ## 💻 Development
 - [🐍 Backend Standards](Development-Coding-Standards-Backend)
