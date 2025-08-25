@@ -37,30 +37,57 @@ Our test suite is organized for efficiency and clarity:
 ```
 users/tests/
 ├── __init__.py
+├── README.md                    # Test suite documentation
 ├── fixtures/                    # Shared test data generators
-│   ├── test_data_generators.py
-│   └── bulk_test_users.py
+│   ├── test_data_generators.py # Realistic persona generators
+│   ├── bulk_test_users.py      # Efficient bulk user creation
+│   └── users.json              # JSON fixtures
 ├── logic/                      # Business logic tests
-│   ├── test_user_search_logic.py
-│   └── test_friend_request_logic.py
-├── views/                      # API endpoint tests
+│   └── __init__.py
+├── views/                      # API endpoint tests (one file per view)
 │   ├── test_UserListView.py
 │   ├── test_UserSearchView.py
-│   └── test_SendFriendRequestView.py
+│   ├── test_SendFriendRequestView.py
+│   ├── test_AcceptFriendRequestView.py
+│   ├── test_DeclineFriendRequestView.py
+│   ├── test_PendingFriendRequestListView.py
+│   ├── test_UserRegistrationView.py
+│   ├── test_UserProfileRetrieveUpdateView.py
+│   └── ... (15+ view test files)
 ├── models/                     # Model tests
-│   ├── test_UserProfile.py
-│   └── test_ProfileFriendRequest.py
+│   ├── test_user_profile.py
+│   ├── test_profile_friend_request.py
+│   └── test_user_profile_privacy_settings.py
 ├── serializers/                # Serializer tests
 │   ├── test_UserSerializer.py
-│   └── test_ProfileSerializer.py
+│   ├── test_ProfileSerializer.py
+│   ├── test_ProfileFriendRequestSerializer.py
+│   └── test_UserProfilePrivacySettingsSerializer.py
+├── permissions/                # Permission class tests
+│   ├── test_IsAdminUserOrReadOnly.py
+│   ├── test_IsFriendRequestReceiver.py
+│   ├── test_IsFriendRequestReceiverOrSender.py
+│   ├── test_IsProfileOwnerOrAdmin.py
+│   ├── test_IsUserOwnerOrAdmin.py
+│   └── test_permission_integration.py
 ├── management/                 # Management command tests
 │   └── test_create_dummy_users.py
 ├── integration/                # End-to-end tests
-│   └── test_registration_flow.py
-└── performance/                # Performance tests
-    ├── test_user_search_performance.py
-    └── mercury_demo.py
+│   └── test_authentication_flow.py
+└── performance/                # Performance tests with Mercury
+    ├── mercury_demo.py         # Mercury framework demonstration
+    ├── test_user_search.py     # Search performance tests
+    ├── test_user_profile.py    # Profile performance tests
+    └── test_pending_friend_requests.py
 ```
+
+### Key Features of the New Test Suite
+
+1. **Modular Organization**: One file per view/model/serializer for easy navigation
+2. **Realistic Test Personas**: Global user personas representing EduLite's diverse user base
+3. **Efficient Data Management**: setUpTestData for one-time data creation
+4. **Performance Integration**: Built-in Mercury framework support
+5. **Comprehensive Coverage**: Tests for views, models, serializers, permissions, logic, and integration flows
 
 ### Running Specific Test Modules
 
@@ -77,6 +104,9 @@ python manage.py test users.tests.models
 # Test only serializers
 python manage.py test users.tests.serializers
 
+# Test permissions
+python manage.py test users.tests.permissions
+
 # Test management commands
 python manage.py test users.tests.management
 
@@ -88,6 +118,12 @@ python manage.py test users.tests.performance
 
 # Run all tests for an app
 python manage.py test users
+
+# Test a specific view
+python manage.py test users.tests.views.test_UserSearchView
+
+# Test a specific model
+python manage.py test users.tests.models.test_user_profile
 ```
 
 ---
@@ -313,7 +349,7 @@ A note from the creator:
 > I wanted to turn the act of contributing to EduLite into an educational experience itself. Ideally, if a beginner comes to contribute on our project, they should learn A LOT, and feel like they have grown as a developer.
 
 ```bash
-pip install django-mercury-performance==0.0.4
+pip install django-mercury-performance==0.0.8
 ```
 
 ### Two Testing Approaches
@@ -372,8 +408,7 @@ class UserSearchPerformanceInvestigation(DjangoMercuryAPITestCase):
 **Use for ongoing performance regression prevention:**
 
 ```python
-from django_mercury import DjangoPerformanceAPITestCase
-from django_mercury import monitor_django_view
+from django_mercury import DjangoPerformanceAPITestCase, monitor_django_view
 
 class UserSearchPerformanceTest(DjangoPerformanceAPITestCase):
     """
@@ -485,29 +520,53 @@ def test_friend_request_to_self_is_rejected(self):
 
 ### Fixtures and Test Data
 
+#### Available Test Fixtures
+
+The new test suite includes comprehensive fixtures for realistic test data:
+
+**Realistic Global Personas** (`test_data_generators.py`):
+- **Ahmad** (Gaza, Palestine): CS student learning despite challenges
+- **Marie** (Syrian refugee in France): Learning to rebuild
+- **Joy** (Nigeria): First in family pursuing higher education
+- **Elena** (Rural Romania): One computer in village library
+- **James** (Indigenous Canada): Cree Nation, satellite internet
+- **Fatima** (Sudan): Medical student with daily power cuts
+- **Miguel** (Brazil favela): Sharing phone with siblings
+- **Sophie** (Homeless, Paris): Using library computers
+- **Dmitri** (Ukraine): Displaced from Mariupol
+- **Maria** (Mexico): 2-hour walk to internet café
+
 #### Using Fixtures for Reusable Data
 
 ```python
 # users/tests/fixtures/test_data_generators.py
 
-def create_students_bulk(count=10):
-    """Create multiple student users for testing."""
-    students = []
-    for i in range(count):
-        user = User.objects.create_user(
-            username=f'student_{i}',
-            email=f'student{i}@test.com',
-            first_name='Student',
-            last_name=f'Number{i}'
-        )
-        students.append(user)
+# Create realistic student personas
+def create_students_bulk():
+    """Create diverse student users representing global user base."""
+    # Returns dict with keys: ahmad, marie, joy, elena, james, fatima, miguel, sophie, dmitri, maria
     return students
 
-def setup_friend_relationships(users):
+# Create teacher personas
+def create_teachers_bulk():
+    """Create teacher users."""
+    # Returns dict with keys: sarah, ahmed, okonkwo
+    return teachers
+
+# Set up relationships
+def setup_friend_relationships(students, teachers):
     """Create friend relationships between users."""
-    for i, user in enumerate(users[:-1]):
-        # Each user is friends with the next one
-        user.profile.friends.add(users[i + 1])
+    # Creates realistic friend networks
+
+# Create test class
+def create_test_class_with_students(teacher_username='test_teacher', num_students=10):
+    """Create a teacher with a class of students."""
+    return teacher, students
+
+# Efficient bulk creation
+from users.tests.fixtures.bulk_test_users import create_bulk_test_users
+
+users = create_bulk_test_users(prefix='test', count=100)  # Efficient bulk creation
 ```
 
 #### Using Fixtures in Tests
