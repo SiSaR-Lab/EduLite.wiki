@@ -24,8 +24,6 @@ Welcome to the EduLite Community Wiki! This wiki serves as our single source of 
 - [Your First Contribution](Getting-Started-First-Contribution) - Step-by-step PR guide
 - [Frontend Developer Onboarding](Getting-Started-Frontend) - React & UI development
 - [Backend Developer Onboarding](Getting-Started-Backend) - Django & API development
-- [Designer Onboarding](Getting-Started-Design) - UI/UX contribution guide
-- [QA Engineer Onboarding](Getting-Started-QA) - Testing and quality assurance
 
 ### 👥 Team Directory (TODO: FILL THESE SECTIONS)
 - [Core Team Members](Team-Directory) - Meet the people behind EduLite
