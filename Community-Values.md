@@ -110,7 +110,7 @@ These values evolve with our project:
 
 ## Getting Started
 
-- Read our [Contributing Guidelines](CONTRIBUTING.md)
+- Read our [Git Workflow](Development-Git-Workflow)
 - Check our [Backend Standards](Backend-Standards) for code expectations
 - Browse [Issues](https://github.com/ibrahim-sisar/EduLite/issues) for tasks
 - Join our [Discord](https://discord.gg/phXnxX2dD4) for real-time chat
