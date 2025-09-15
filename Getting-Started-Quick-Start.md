@@ -214,7 +214,7 @@ npm install
 ### Now that EduLite is running:
 
 1. **Make your first contribution!**
-   - See [First-Contribution.md](First-Contribution) - Fix a typo in 15 minutes!
+   - See [First-Contribution.md](Getting-Started-First-Contribution) - Fix a typo in 15 minutes!
 
 2. **Explore the codebase:**
    - Frontend code: `Frontend/EduLiteFrontend/src/`
@@ -225,9 +225,8 @@ npm install
    - [GitHub Discussions](https://github.com/ibrahim-sisar/EduLite/discussions) - Share ideas
 
 4. **Choose your path:**
-   - [Frontend Developer Guide](Frontend) - React, UI/UX
-   - [Backend Developer Guide](Backend) - Django, APIs
-   - [Designer Guide](Design) - Wireframes, user experience
+   - [Frontend Developer Guide](Getting-Started-Frontend) - React, UI/UX
+   - [Backend Developer Guide](Getting-Started-Backend) - Django, APIs
 
 ## 📝 Quick Reference
 
