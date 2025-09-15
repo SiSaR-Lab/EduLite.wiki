@@ -1,168 +1,120 @@
-# 📋 EduLite Core Values
+# EduLite Core Values
 
-> **The foundation of how we work together as a global community**
+## Who We Are
 
-At EduLite, our values aren't just words on a page – they're the living principles that guide every decision, every contribution, and every interaction within our community. These values create our shared reality and enable us to work effectively across continents, time zones, and backgrounds.
+EduLite is a volunteer-driven open source project building lightweight educational software. We're developers from Palestine, Canada, Sudan, Nigeria, and other countries working together to create tools that work well in challenging environments with poor connectivity.
 
-## 🤝 Fair - Equal Opportunity for All
+These values guide how we collaborate as a distributed development team.
 
-**"Everyone gets equal opportunity to contribute and learn, regardless of background, location, or skill level"**
+## Our Three Core Values
 
-### What Fair Means to Us
+### Fair - Equal Opportunity to Contribute
 
-- **No gatekeeping**: Knowledge and opportunities are shared openly
-- **Inclusive by design**: Our platform works for students with limited internet and older devices
-- **Merit over credentials**: We value contributions, not degrees or titles
-- **Global perspective**: We actively seek diverse viewpoints from all regions
-- **Beginner-friendly**: We create pathways for newcomers to contribute meaningfully
+Everyone can contribute regardless of experience level, location, or background.
 
-### Fair in Practice
+**In practice:**
+- All pull requests receive constructive code review
+- Documentation is written for multiple skill levels
+- "Good first issue" labels help newcomers find appropriate tasks
+- Experienced contributors mentor newcomers
+- We consider low-bandwidth environments in our technical decisions
 
-- **Code Reviews**: Every PR gets thoughtful feedback, regardless of who submitted it
-- **Documentation**: Written for multiple skill levels with clear explanations
-- **Mentorship**: Experienced members help newcomers grow
-- **Decision Making**: All voices are heard, not just the loudest
-- **Recognition**: Contributions of all sizes are celebrated
+### Open - Transparent Development
 
-### Living Fair
+Our code, processes, and decisions are public and documented.
 
-```
-✅ DO: "Let me help you understand this concept"
-❌ DON'T: "This is too advanced for you"
+**In practice:**
+- All discussions happen in public GitHub issues and discussions
+- Wiki documentation serves as our single source of truth
+- Decisions are explained in PR descriptions and commit messages
+- Code review feedback is constructive and educational
+- We document both successes and mistakes for future reference
 
-✅ DO: Consider how features work on low-end devices
-❌ DON'T: Assume everyone has fast internet and modern hardware
+### Free - No Cost Barriers
 
-✅ DO: Welcome questions and provide patient answers
-❌ DON'T: Make anyone feel stupid for asking
-```
+Our software remains free to use, modify, and distribute.
 
-## 🌍 Open - Transparency in Everything
+**In practice:**
+- MIT license ensures code freedom
+- Platform optimized for low-cost hardware and poor connectivity
+- No premium features or paywalls
+- Self-hosting documentation helps institutions run their own instances
+- Dependencies chosen carefully to avoid vendor lock-in
 
-**"Our code, our processes, and our decision-making are transparent and accessible to all"**
+## How We Work
 
-### What Open Means to Us
+### Development Standards
+- Comprehensive API documentation with OpenAPI/Swagger
+- Test coverage for all major features
+- Performance optimization for slow networks
+- Code review requirements for all changes
 
-- **Public by default**: Our discussions, code, and decisions are visible
-- **Clear communication**: We explain the "why" behind decisions
-- **Accessible information**: Documentation is our single source of truth
-- **Honest feedback**: We give and receive feedback constructively
-- **Shared learning**: We document our mistakes and lessons learned
+### Collaboration Practices
+- Issues and pull requests are our primary communication tools
+- Discord for real-time coordination
+- Respectful, constructive feedback in all interactions
+- Documentation-first approach to onboarding
 
-### Open in Practice
+### Technical Decisions
+We evaluate changes based on:
+1. **Fair:** Does this work for users with limited resources?
+2. **Open:** Is the implementation well-documented and maintainable?
+3. **Free:** Does this maintain our independence and accessibility?
 
-- **GitHub Discussions**: Major decisions happen in public forums
-- **Wiki Documentation**: All processes and guidelines are documented
-- **Public Roadmap**: Everyone can see what we're building and why
-- **Open Meetings**: Community calls are recorded and shared
-- **Transparent Conflicts**: We resolve disagreements in the open
+## What This Means for Contributors
 
-### Living Open
+### For New Contributors
+- Start with "good first issue" labeled tasks
+- Read our documentation before asking questions
+- Expect constructive code review, not personal criticism
+- Feel free to ask questions in public channels
 
-```
-✅ DO: Document decisions and reasoning in public channels
-❌ DON'T: Make decisions in private that affect the community
+### For Experienced Contributors
+- Help newcomers through code review and mentoring
+- Document your decisions and reasoning
+- Consider the global accessibility impact of your changes
+- Share knowledge through wiki updates and discussions
 
-✅ DO: Share your learning journey, including failures
-❌ DON'T: Hide mistakes or pretend to know everything
+### For All Contributors
+- Follow our coding standards and testing requirements
+- Participate in public discussions rather than private messages
+- Respect different skill levels and backgrounds
+- Focus on building software that serves students well
 
-✅ DO: Ask questions in public channels where others can learn
-❌ DON'T: Keep useful discussions in private messages
-```
+## Recognition
 
-## 📚 Free - Education Without Barriers
+We value all contributions:
+- Code commits and bug fixes
+- Documentation improvements
+- Testing and quality assurance
+- Design and user experience feedback
+- Translation and internationalization
 
-**"Education should be free and accessible, just like our platform and our community"**
+Contributions are recognized through:
+- Git commit attribution
+- Contributor listings in README
+- Public appreciation in discussions
+- Mentorship opportunities for growing contributors
 
-### What Free Means to Us
+## Continuous Improvement
 
-- **No cost barriers**: Our platform will always be free for students and teachers
-- **Open source forever**: Our code belongs to the community
-- **Knowledge sharing**: We freely share what we learn
-- **No vendor lock-in**: Users own their data and can self-host
-- **Accessible design**: Free also means freedom from technical barriers
-
-### Free in Practice
-
-- **MIT License**: Our permissive license ensures true freedom
-- **Self-hosting guides**: We help institutions run their own instances
-- **No premium tiers**: Core educational features are never paywalled
-- **Resource efficiency**: We optimize for low-bandwidth environments
-- **Community ownership**: Major decisions require community input
-
-### Living Free
-
-```
-✅ DO: Design features that work offline or with poor connectivity
-❌ DON'T: Build features that require expensive infrastructure
-
-✅ DO: Share knowledge freely in documentation and discussions
-❌ DON'T: Hoard information or create artificial scarcity
-
-✅ DO: Consider the total cost of ownership for users
-❌ DON'T: Create dependencies on paid services
-```
-
-## 🌟 Values in Action
-
-### When Making Decisions
-
-Before any major decision, we ask:
-1. Is this **Fair** to all our users, especially the most vulnerable?
-2. Are we being **Open** about our process and reasoning?
-3. Does this keep EduLite **Free** and accessible?
-
-### When Reviewing Contributions
-
-We evaluate contributions through our values:
-- **Fair**: Does this work for users with limited resources?
-- **Open**: Is the code well-documented and understandable?
-- **Free**: Does this maintain our independence from paid services?
-
-### When Resolving Conflicts
-
-Our values guide conflict resolution:
-- **Fair**: Ensure all parties are heard equally
-- **Open**: Discuss disagreements publicly and constructively
-- **Free**: Focus on what's best for the community, not individuals
-
-## 🤲 Your Role in Our Values
-
-Every community member is a guardian of our values:
-
-1. **Model the values** in your interactions
-2. **Speak up** when values aren't being followed
-3. **Celebrate** others who exemplify our values
-4. **Teach** newcomers through example
-5. **Evolve** our understanding of values through practice
-
-## 📖 Values Evolution
-
-Our values are living principles that grow with our community:
-
-- **Quarterly reviews**: Assess how well we're living our values
-- **Community input**: Anyone can propose values clarifications
-- **Cultural adaptation**: Values expressions may vary by culture
-- **Continuous improvement**: We refine our practices based on learning
+These values evolve with our project:
+- Quarterly review of how well we're living these values
+- Community feedback through GitHub discussions
+- Adjustments based on real project experience
+- Focus on practical implementation over abstract ideals
 
 ---
 
-> **Remember**: Values are not rules to enforce but principles to embody. They guide us toward our mission of making education truly accessible to every student who wants to learn.
+**Remember:** These are working principles for a software development project. Our primary goal is building reliable, accessible educational software through effective collaboration.
 
-## Next Steps
+## Getting Started
 
-- Read our [Communication Guidelines](Communication) to see values in practice
-- Check the [Recognition Wall](Recognition-Wall) for inspiring examples
-- Join [The Discussion](https://discord.gg/phXnxX2dD4) on Discord
-- Start living our values in your next contribution!
+- Read our [Contributing Guidelines](CONTRIBUTING.md)
+- Check our [Backend Standards](Backend-Standards) for code expectations
+- Browse [Issues](https://github.com/ibrahim-sisar/EduLite/issues) for tasks
+- Join our [Discord](https://discord.gg/phXnxX2dD4) for real-time chat
 
 ---
 
-  *This wiki is a living document maintained by our community. See something that needs improvement? Every page is editable - contribute
-   your knowledge!*
-
-  > 💚 **Values are the compass that guides us through storms and sunshine alike. In every line of code that respects limited 
-  bandwidth, in every patient answer to a beginner's question, in every decision made transparently in the open – we prove that 
-  technology can be a force for equity. When we choose Fair over exclusive, Open over hidden, and Free over profitable, we don't just 
-  build software; we build hope. Together, we're creating a world where a student's potential isn't limited by their circumstances, but 
-  unleashed by our collective commitment to these values.**
+*This document reflects our actual working practices as of Q3 2025. It's updated based on real project experience and community feedback.*
