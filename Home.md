@@ -12,26 +12,26 @@ Welcome to the EduLite Community Wiki! This wiki serves as our single source of 
 
 [Learn more about our values and how we live by them →](Community-Values)
 
-## 🚀 Quick Navigation
+## Quick Navigation
 
-### 🏠 Home & Welcome
+### Home & Welcome
 - [Project Vision & Mission](Vision-Mission) - Why EduLite exists and where we're heading
 - [Community Announcements](Community-Announcements) - Latest updates and important news
 - [Roadmap](Vision-Roadmap) - What we're building next
 
-### 🚀 Getting Started
+### Getting Started
 - [Your First 30 Minutes](Getting-Started-Quick-Start) - Get EduLite running locally
 - [Your First Contribution](Getting-Started-First-Contribution) - Step-by-step PR guide
 - [Frontend Developer Onboarding](Getting-Started-Frontend) - React & UI development
 - [Backend Developer Onboarding](Getting-Started-Backend) - Django & API development
 
-### 👥 Team Directory (TODO: FILL THESE SECTIONS)
+### Team Directory (TODO: FILL THESE SECTIONS)
 - [Core Team Members](Team-Directory) - Meet the people behind EduLite
 - [Expertise Directory](Team-Directory#expertise) - Find help by skill area
 - [Contributor Recognition](Community-Recognition-Wall) - Celebrating our amazing contributors
 - [How to Contact Us](Team-Directory#contact) - Get help from the right person
 
-### 🛠️ Development Guide
+### Development Guide
 - [Coding Standards Backend](Development-Coding-Standards-Backend) - Write consistent, quality code (Python/Django)
 - [Coding Standards Frontend](Development-Coding-Standards-Frontend) - Write consistent, quality code (JavaScript/React)
 - [Technical Writing Standards](Documentation-Writing-Standards) - Write easy-to-consume Documentation
@@ -40,26 +40,12 @@ Welcome to the EduLite Community Wiki! This wiki serves as our single source of 
 - [Performance Testing Framework](Development-Performance-Testing) - Our custom testing tools
 - [Code Review Process](Development-Code-Review) - How we maintain code quality
 
-### 📋 Community Values & Guidelines
+### Community Values & Guidelines
 - [EduLite Core Values](Community-Values) - Fair, Open, and Free in action
 - [Communication Guidelines](Community-Communication) - Discord etiquette & async collaboration
 - [Decision Making Process](Community-Decision-Making) - How we build consensus
 - [Conflict Resolution](Community-Conflict-Resolution) - Handling disagreements constructively
 - [Recognition & Celebrations](Community-Recognition-Wall) - Honoring value champions
-
-### 🔧 Technical Documentation
-- [Architecture Overview](Technical/Architecture) - System design and decisions
-- [API Documentation](Technical/API) - Comprehensive endpoint reference
-- [Database Schema](Technical/Database) - Data models and relationships
-- [Deployment Guide](Technical/Deployment) - Infrastructure and hosting
-- [Security Practices](Technical/Security) - Keeping EduLite safe
-
-### ❓ FAQ & Troubleshooting
-- [Common Issues](FAQ/Common-Issues) - Quick solutions to frequent problems
-- [Development FAQ](FAQ/Development) - Technical questions answered
-- [How to Report Bugs](FAQ/Bug-Reports) - Help us improve
-- [Feature Requests](FAQ/Feature-Requests) - Share your ideas
-- [Environment Troubleshooting](FAQ/Environment) - Setup and configuration help
 
 ## 🌟 About EduLite
 
