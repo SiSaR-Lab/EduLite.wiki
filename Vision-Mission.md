@@ -176,4 +176,3 @@ We're not here to compete with Microsoft Teams or Google Classroom. We're here t
 
 *This wiki is a living document maintained by our community. See something that needs improvement? Every page is editable - contribute your knowledge!*
 
-> 🔥 **We're here to build the future where every student – in Gaza, in Sudan, in forgotten corners of the world – opens their device and finds not just an app, but a promise: Your education matters. Your dreams matter. And we'll move mountains of code to make sure nothing stands between you and your learning.**
