@@ -38,7 +38,6 @@ Welcome to the EduLite Community Wiki! This wiki serves as our single source of 
 - [Git Workflow](Development-Git-Workflow) - Branching and collaboration strategy
 - [Testing Guidelines](Development-Testing) - Ensure code quality and reliability
 - [Performance Testing Framework](Development-Performance-Testing) - Our custom testing tools
-- [Code Review Process](Development-Code-Review) - How we maintain code quality
 
 ### Community Values & Guidelines
 - [EduLite Core Values](Community-Values) - Fair, Open, and Free in action
