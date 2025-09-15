@@ -111,7 +111,7 @@ These values evolve with our project:
 ## Getting Started
 
 - Read our [Git Workflow](Development-Git-Workflow)
-- Check our [Backend Standards](Backend-Standards) for code expectations
+- Check our [Quick Start Guide](Getting-Started-Quick-Start)
 - Browse [Issues](https://github.com/ibrahim-sisar/EduLite/issues) for tasks
 - Join our [Discord](https://discord.gg/phXnxX2dD4) for real-time chat
 
