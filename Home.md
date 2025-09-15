@@ -37,7 +37,6 @@ Welcome to the EduLite Community Wiki! This wiki serves as our single source of 
 - [Technical Writing Standards](Documentation-Writing-Standards) - Write easy-to-consume Documentation
 - [Git Workflow](Development-Git-Workflow) - Branching and collaboration strategy
 - [Testing Guidelines](Development-Testing) - Ensure code quality and reliability
-- [Performance Testing Framework](Development-Performance-Testing) - Our custom testing tools
 
 ### Community Values & Guidelines
 - [EduLite Core Values](Community-Values) - Fair, Open, and Free in action
