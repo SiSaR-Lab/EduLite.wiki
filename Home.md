@@ -42,10 +42,6 @@ Welcome to the EduLite Community Wiki! This wiki serves as our single source of 
 
 ### Community Values & Guidelines
 - [EduLite Core Values](Community-Values) - Fair, Open, and Free in action
-- [Communication Guidelines](Community-Communication) - Discord etiquette & async collaboration
-- [Decision Making Process](Community-Decision-Making) - How we build consensus
-- [Conflict Resolution](Community-Conflict-Resolution) - Handling disagreements constructively
-- [Recognition & Celebrations](Community-Recognition-Wall) - Honoring value champions
 
 ## 🌟 About EduLite
 
