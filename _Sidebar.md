@@ -14,6 +14,7 @@
 ### Backend
 - [Backend Standards](Development-Coding-Standards-Backend)
 - [Backend Testing](Backend-Testing-Standards)
+- [Backend Pre-commit Hooks guide](Backend-Pre‐commit-Hooks-Guide)
 ### Frontend
 - [Frontend Standards](Development-Coding-Standards-Frontend)
 
