@@ -260,4 +260,4 @@ The setup takes 2 minutes but saves hours of review time and prevents bugs.
 
 ---
 
-*Questions? Ask in Discord #backend or check the main [Git Workflow Guide](./git_workflow.md).*
+*Questions? Ask in Discord #backend or check the main [Git Workflow Guide](Development-Git-Workflow).*
