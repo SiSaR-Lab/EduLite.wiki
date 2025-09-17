@@ -73,4 +73,4 @@ Contributors from **Palestine**, **Canada**, **Sudan**, **Nigeria**, **India**, 
 
 *This wiki is a living document maintained by our community. See something that needs improvement? Every page is editable - contribute your knowledge!*
 
-> 💫 **In a world where education determines destiny, we're not just building software – we're building bridges. Bridges that connect eager minds to knowledge, regardless of geography, conflict, or connectivity. Every line of code you write, every idea you share brings us closer to a world where learning knows no boundaries. Join us in making education truly universal, because every student deserves the chance to learn.**
+> 💫 **In a world where education determines destiny, we're not just building software – we're building bridges. Join us in making education truly universal, because every student deserves the chance to learn.**
