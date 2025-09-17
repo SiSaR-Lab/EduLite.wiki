@@ -134,7 +134,7 @@ pip install pre-commit
 pre-commit install
 ```
 
-For detailed pre-commit configuration, see our [Backend Pre-commit Guide](./backend_precommit.md).
+For detailed pre-commit configuration, see our [Backend Pre-commit Guide](Backend-Pre‐commit-Hooks-Guide).
 
 ### General Standards
 - Follow existing code patterns
