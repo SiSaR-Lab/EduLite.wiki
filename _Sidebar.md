@@ -10,11 +10,13 @@
 - [🔧 Backend Guide](Getting-Started-Backend)
 
 ## 💻 Development
+- [🔀 Git Workflow](Development-Git-Workflow)
+### Backend
 - [Backend Standards](Development-Coding-Standards-Backend)
 - [Backend Testing](Backend-Testing-Standards)
+### Frontend
 - [Frontend Standards](Development-Coding-Standards-Frontend)
-- [Writing Standards](Documentation-Writing-Standards)
-- [🔀 Git Workflow](Development-Git-Workflow)
+
 
 ## 💚 Community
 - [🤝 Community Values](Community-Values)
