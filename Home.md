@@ -28,7 +28,6 @@ Welcome to the EduLite Community Wiki! This wiki serves as our single source of 
 ### Development Guide
 - [Coding Standards Backend](Development-Coding-Standards-Backend) - Write consistent, quality code (Python/Django)
 - [Coding Standards Frontend](Development-Coding-Standards-Frontend) - Write consistent, quality code (JavaScript/React)
-- [Technical Writing Standards](Documentation-Writing-Standards) - Write easy-to-consume Documentation
 - [Git Workflow](Development-Git-Workflow) - Branching and collaboration strategy
 
 ### Community Values & Guidelines
@@ -62,6 +61,7 @@ We welcome **everyone** – beginner or expert! Here's how to start:
 ## 📣 Community Announcements
 
 > 📅 **Latest Updates**
+> - Black Linting & Mypy on Action - Making our codebase more consisten! [Pull Request](https://github.com/ibrahim-sisar/EduLite/pull/159)
 > - Wiki launch - Centralizing our documentation! [GitHub Discussion](https://github.com/ibrahim-sisar/EduLite/discussions/137)
 > - DRF Spectacular Auto Documentation - Adopting new Documentation Standards for our API [GitHub Discussion](https://github.com/ibrahim-sisar/EduLite/discussions/132)
 
