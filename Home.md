@@ -61,7 +61,7 @@ We welcome **everyone** – beginner or expert! Here's how to start:
 ## 📣 Community Announcements
 
 > 📅 **Latest Updates**
-> - Black Linting & Mypy on Action - Making our codebase more consisten! [Pull Request](https://github.com/ibrahim-sisar/EduLite/pull/159)
+> - Black Linting & Mypy on Action - Making our codebase more consistent! [Pull Request](https://github.com/ibrahim-sisar/EduLite/pull/159)
 > - Wiki launch - Centralizing our documentation! [GitHub Discussion](https://github.com/ibrahim-sisar/EduLite/discussions/137)
 > - DRF Spectacular Auto Documentation - Adopting new Documentation Standards for our API [GitHub Discussion](https://github.com/ibrahim-sisar/EduLite/discussions/132)
 
