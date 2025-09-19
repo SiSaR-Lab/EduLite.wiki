@@ -4,6 +4,16 @@
 
 ## 📅 Latest Updates
 
+### September 2025
+
+#### Git pre-commit for black, and workflow for (non-blocking) type checking
+**Date**: September 19, 2025
+**Pull Request**: [Pull Request #159](https://github.com/ibrahim-sisar/EduLite/pull/159)
+
+After popular request, we have added Black for pre-commit linting (88 lines), and Mypy for pragmatic type checking in our actions workflow.
+
+[Read More](https://github.com/ibrahim-sisar/EduLite/wiki/Backend-Pre%E2%80%90commit-Hooks-Guide)
+
 ### July 2025
 
 #### 🚀 Wiki Launch - Our New Community Knowledge Hub!
