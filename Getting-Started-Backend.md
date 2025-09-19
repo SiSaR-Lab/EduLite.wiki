@@ -24,6 +24,17 @@ python manage.py runserver
 
 Visit `http://127.0.0.1:8000/swagger/` - You should see our API documentation!
 
+## Code Quality Setup (2 minutes)
+
+We use automated tools to maintain code quality. Set them up once and forget about them:
+```bash
+# Install pre-commit hooks (required)
+pip install pre-commit
+pre-commit install
+```
+
+That's it! Black will auto-format your Python code on commit
+
 ## Your First API (10 minutes)
 
 Let's understand how our APIs work by looking at a simple example.
