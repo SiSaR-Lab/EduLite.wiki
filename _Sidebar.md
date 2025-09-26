@@ -17,6 +17,8 @@
 - [Backend Pre-commit Hooks guide](Backend-Pre‐commit-Hooks-Guide)
 ### Frontend
 - [Frontend Standards](Development-Coding-Standards-Frontend)
+- [Frontend TypeScript Guide](Development-Frontend-Typescript-Guide)
+
 
 
 ## 💚 Community
