@@ -12,14 +12,14 @@
 - [🔀 Git Workflow](Development-Git-Workflow)
 
 ## Backend Development
-- [Code Standards](Development-Coding-Standards-Backend)
-- [Code Testing](Backend-Testing-Standards)
+- [Code Standards for Backend](Development-Coding-Standards-Backend)
+- [Code Testing for Backend](Backend-Testing-Standards)
 
 ### CI/CD
 - [Backend Pre-commit Hooks guide](Backend-Pre‐commit-Hooks-Guide)
 
 ## Frontend Development
-- [Code Standards](Development-Coding-Standards-Frontend)
+- [Code Standards for Frontend](Development-Coding-Standards-Frontend)
 - [TypeScript Guide](Development-Frontend-Typescript-Guide)
 
 ### Components
