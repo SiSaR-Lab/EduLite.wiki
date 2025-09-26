@@ -19,6 +19,7 @@ Our frontend serves students globally, which means our code must:
 
 - [Project Structure](#project-structure)
 - [React Components](#react-components)
+- [TypeScript Guidelines](#typescript-guidelines)
 - [State Management](#state-management)
 - [Styling with Tailwind](#styling-with-tailwind)
 - [Performance](#performance)
@@ -58,24 +59,33 @@ Frontend/EduLiteFrontend/
 
 ```javascript
 // Components: PascalCase
-UserProfile.jsx
+UserProfile.jsx      // JavaScript component
+UserProfile.tsx      // TypeScript component
 StudyTimer.jsx
-NotificationBadge.jsx
+NotificationBadge.tsx
 
 // Hooks: camelCase with 'use' prefix
-useAuth.js
-useFetch.js
-useLocalStorage.js
+useAuth.js           // JavaScript hook
+useAuth.ts           // TypeScript hook
+useFetch.ts
+useLocalStorage.ts
 
 // Utils: camelCase
-formatDate.js
-validateEmail.js
-calculateProgress.js
+formatDate.js        // JavaScript utility
+formatDate.ts        // TypeScript utility
+validateEmail.ts
+calculateProgress.ts
 
 // Constants: SCREAMING_SNAKE_CASE
-API_ENDPOINTS.js
-COLOR_SCHEMES.js
-STUDY_STATUS.js
+API_ENDPOINTS.js     // JavaScript constants
+API_ENDPOINTS.ts     // TypeScript constants
+COLOR_SCHEMES.ts
+STUDY_STATUS.ts
+
+// Types: PascalCase with .types.ts extension
+User.types.ts
+Course.types.ts
+Assignment.types.ts
 ```
 
 ---
@@ -284,6 +294,226 @@ function StudyTimer({ initialTime = 0, onComplete, autoStart = false, className 
   // Component implementation
 }
 ```
+
+---
+
+## 🔷 TypeScript Guidelines
+
+### Why TypeScript for EduLite
+
+TypeScript helps us build reliable software for students in challenging environments:
+
+- **Catch errors at build time** - Not when students are trying to submit assignments
+- **Better collaboration** - Types document how components work for our global team
+- **Safer refactoring** - Change code confidently without breaking features
+- **IDE support** - Autocomplete helps new contributors work faster
+
+### Migration Strategy
+
+We're gradually migrating to TypeScript. Both `.jsx` and `.tsx` files are welcome:
+
+```typescript
+// tsconfig.json configuration
+{
+  "compilerOptions": {
+    "allowJs": true,        // JavaScript files still work
+    "strict": true,          // Catch more errors
+    "jsx": "react-jsx",      // React 17+ JSX transform
+    "target": "ES2020"       // Modern JavaScript features
+  }
+}
+```
+
+### Component Types
+
+#### JavaScript Component (PropTypes)
+```jsx
+// Button.jsx - Still valid and supported
+import PropTypes from 'prop-types';
+
+const Button = ({ children, onClick, type = 'primary' }) => {
+  return <button onClick={onClick}>{children}</button>;
+};
+
+Button.propTypes = {
+  children: PropTypes.node.isRequired,
+  onClick: PropTypes.func,
+  type: PropTypes.oneOf(['primary', 'secondary'])
+};
+```
+
+#### TypeScript Component (Type Interface)
+```tsx
+// Button.tsx - Preferred for new components
+import React, { ReactNode, MouseEventHandler } from 'react';
+
+interface ButtonProps {
+  children: ReactNode;
+  onClick?: MouseEventHandler<HTMLButtonElement>;
+  type?: 'primary' | 'secondary';
+}
+
+const Button: React.FC<ButtonProps> = ({
+  children,
+  onClick,
+  type = 'primary'
+}) => {
+  return <button onClick={onClick}>{children}</button>;
+};
+```
+
+### API Type Definitions
+
+Define types for backend responses to catch mismatches early:
+
+```typescript
+// types/api.types.ts
+export interface User {
+  id: number;
+  username: string;
+  email: string;
+  is_active: boolean;
+  created_at: string;  // ISO date string
+}
+
+export interface Course {
+  id: number;
+  title: string;
+  instructor: User;
+  students: number[];  // Array of user IDs
+  capacity: number;
+}
+
+export interface ApiResponse<T> {
+  data: T;
+  status: number;
+  message?: string;
+}
+```
+
+### Common Type Patterns
+
+#### State with TypeScript
+```typescript
+// Simple state types
+const [count, setCount] = useState<number>(0);
+const [name, setName] = useState<string>('');
+const [students, setStudents] = useState<User[]>([]);
+
+// Complex state
+interface FormData {
+  username: string;
+  email: string;
+  password: string;
+  errors?: Record<string, string>;
+}
+
+const [formData, setFormData] = useState<FormData>({
+  username: '',
+  email: '',
+  password: ''
+});
+```
+
+#### Event Handlers
+```typescript
+// Form events
+const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
+  e.preventDefault();
+  // Handle submission
+};
+
+// Input changes
+const handleChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
+  const { name, value } = e.target;
+  setFormData(prev => ({ ...prev, [name]: value }));
+};
+```
+
+#### Custom Hooks
+```typescript
+// Custom hook with TypeScript
+function useApi<T>(url: string): {
+  data: T | null;
+  loading: boolean;
+  error: Error | null;
+} {
+  const [data, setData] = useState<T | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<Error | null>(null);
+
+  useEffect(() => {
+    fetch(url)
+      .then(res => res.json())
+      .then(setData)
+      .catch(setError)
+      .finally(() => setLoading(false));
+  }, [url]);
+
+  return { data, loading, error };
+}
+```
+
+### TypeScript Best Practices
+
+#### 1. Avoid 'any' Type
+```typescript
+// ❌ BAD: Loses type safety
+const data: any = fetchData();
+
+// ✅ GOOD: Use specific types or unknown
+const data: User = fetchData();
+// or
+const data: unknown = fetchData();
+```
+
+#### 2. Let TypeScript Infer When Possible
+```typescript
+// ❌ Unnecessary annotation
+const name: string = 'Ahmed';
+const count: number = 0;
+
+// ✅ Let TypeScript infer
+const name = 'Ahmed';  // TypeScript knows it's string
+const count = 0;        // TypeScript knows it's number
+```
+
+#### 3. Use Utility Types
+```typescript
+// Partial - make all properties optional
+type PartialUser = Partial<User>;
+
+// Pick - select specific properties
+type UserName = Pick<User, 'username' | 'email'>;
+
+// Omit - exclude properties
+type PublicUser = Omit<User, 'password'>;
+```
+
+#### 4. Type Guards for Runtime Safety
+```typescript
+// Check if value is a specific type
+function isUser(value: unknown): value is User {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'username' in value &&
+    'email' in value
+  );
+}
+
+// Usage
+const data = await fetchData();
+if (isUser(data)) {
+  console.log(data.username); // TypeScript knows data is User
+}
+```
+
+### Resources
+
+- [Frontend TypeScript Guide](/Frontend-TypeScript-Guide) - 30-minute tutorial
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
+- [React TypeScript Cheatsheet](https://react-typescript-cheatsheet.netlify.app/)
 
 ---
 
