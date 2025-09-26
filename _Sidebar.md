@@ -8,16 +8,22 @@
 - [🌟 First Contribution](Getting-Started-First-Contribution)
 - [⚛️ Frontend Guide](Getting-Started-Frontend)
 - [🔧 Backend Guide](Getting-Started-Backend)
-
-## 💻 Development
+**Important:**
 - [🔀 Git Workflow](Development-Git-Workflow)
-### Backend
-- [Backend Standards](Development-Coding-Standards-Backend)
-- [Backend Testing](Backend-Testing-Standards)
+
+## Backend Development
+- [Code Standards](Development-Coding-Standards-Backend)
+- [Code Testing](Backend-Testing-Standards)
+
+### CI/CD
 - [Backend Pre-commit Hooks guide](Backend-Pre‐commit-Hooks-Guide)
-### Frontend
-- [Frontend Standards](Development-Coding-Standards-Frontend)
-- [Frontend TypeScript Guide](Development-Frontend-Typescript-Guide)
+
+## Frontend Development
+- [Code Standards](Development-Coding-Standards-Frontend)
+- [TypeScript Guide](Development-Frontend-Typescript-Guide)
+
+### Components
+- [Foundational UI - Button, Input](Components-Foundational-UI)
 
 
 
