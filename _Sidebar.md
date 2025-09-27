@@ -8,7 +8,7 @@
 - [🌟 First Contribution](Getting-Started-First-Contribution)
 - [⚛️ Frontend Guide](Getting-Started-Frontend)
 - [🔧 Backend Guide](Getting-Started-Backend)
-**Important:**
+### **Important:**
 - [🔀 Git Workflow](Development-Git-Workflow)
 
 ## Backend Development
