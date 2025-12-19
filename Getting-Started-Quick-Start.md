@@ -312,7 +312,7 @@ Follow the prompts to create an admin account. Use this to access http://localho
 
 ### 2. Make Your First Contribution!
 
-- See **First-Contribution.md** - Fix a typo in 15 minutes!
+- See [First-Contribution.md](https://github.com/ibrahim-sisar/EduLite/wiki/Getting-Started-First-Contribution) - Fix a typo in 15 minutes!
 
 ### 3. Explore the Codebase
 
