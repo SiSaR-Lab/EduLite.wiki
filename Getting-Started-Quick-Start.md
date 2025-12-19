@@ -21,10 +21,10 @@ You need these programs installed:
 
 | Software | Version | Check if installed | Download |
 |----------|---------|-------------------|----------|
-| Git | Any recent | `git --version` | [Download](https://git-scm.com/) |
+| Git | Any recent | `git --version` | [Download](https://git-scm.com/) (Windows: includes Git Bash) |
 | Docker | 20.10+ | `docker --version` | [Download](https://docs.docker.com/get-docker/) |
 | Docker Compose | 2.0+ | `docker compose version` | [Included with Docker Desktop](https://docs.docker.com/compose/install/) |
-| Make | Any recent | `make --version` | Usually pre-installed on Linux/Mac |
+| Make | Any recent | `make --version` | Pre-installed on Linux/Mac. **Windows: see below** ⬇️ |
 
 ### Quick Check
 
@@ -35,6 +35,28 @@ git --version && docker --version && docker compose version && make --version
 ```
 
 If all four show version numbers, you're ready! If not, install the missing software.
+
+### 🪟 Windows Users - Important!
+
+**The `make` command won't work in Command Prompt or PowerShell.** You have three options:
+
+1. **Git Bash** (Recommended - Easiest)
+   - Already installed with Git for Windows!
+   - Open **Git Bash** terminal (not Command Prompt)
+   - All `make` commands will work
+   - Verify: `make --version`
+
+2. **Install Make separately**
+   - Via [Chocolatey](https://chocolatey.org/): `choco install make`
+   - Via [Scoop](https://scoop.sh/): `scoop install make`
+   - Then use PowerShell or Command Prompt
+
+3. **WSL2** (Windows Subsystem for Linux)
+   - [Install WSL2](https://docs.microsoft.com/en-us/windows/wsl/install)
+   - Get a full Linux environment
+   - All commands work natively
+
+**For the rest of this guide, Windows users should use Git Bash or WSL2.**
 
 ---
 
@@ -154,10 +176,10 @@ edulite-redis      Up 2 minutes (healthy)
 
 1. **Find what's using the port** (example for port 8000):
    ```bash
-   # On Linux/Mac
+   # On Linux/Mac (or Git Bash on Windows)
    lsof -i :8000
    
-   # On Windows
+   # On Windows (Command Prompt/PowerShell)
    netstat -ano | findstr :8000
    ```
 
@@ -244,6 +266,35 @@ make logs-front     # Frontend logs
 make logs-db        # PostgreSQL logs
 make logs-redis     # Redis logs
 ```
+
+### "make: command not found" (Windows)
+
+**Problem:** Windows Command Prompt or PowerShell doesn't recognize `make`
+
+**Solution:**
+
+This means you're not using the right terminal. Choose one:
+
+1. **Use Git Bash instead** (Recommended)
+   - Close Command Prompt/PowerShell
+   - Open **Git Bash** from Start Menu
+   - Navigate to project: `cd /c/path/to/EduLite`
+   - Run `make quickstart`
+
+2. **Install Make and continue**
+   ```powershell
+   # Using Chocolatey
+   choco install make
+   
+   # Or using Scoop
+   scoop install make
+   ```
+
+3. **Use Docker Compose directly** (without make)
+   ```bash
+   cd docker
+   docker compose up -d
+   ```
 
 ---
 
