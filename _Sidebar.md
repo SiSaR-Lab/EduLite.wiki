@@ -4,7 +4,7 @@
 - [📢 Announcements](Community-Announcements)
 
 ## 🚀 Getting Started
-- [⚡ Quick Start (30 min)](Getting-Started-Quick-Start)
+- [⚡ Quick Start (15 min)](Getting-Started-Quick-Start)
 - [🌟 First Contribution](Getting-Started-First-Contribution)
 - [⚛️ Frontend Guide](Getting-Started-Frontend)
 - [🔧 Backend Guide](Getting-Started-Backend)
