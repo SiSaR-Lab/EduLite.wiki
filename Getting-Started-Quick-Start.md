@@ -1,15 +1,17 @@
-# 🚀 Quick Start - Your First 30 Minutes with EduLite
+# 🚀 Quick Start - Your First 15 Minutes with EduLite
 
-> **Get EduLite running on your computer in 30 minutes or less. We'll guide you through every step!**
+Get EduLite running on your computer in **15 minutes or less** using Docker. We'll guide you through every step!
 
 ## 🎯 What You'll Achieve
 
-In the next 30 minutes, you'll:
+In the next 15 minutes, you'll:
+
 - ✅ Get the EduLite code on your computer
-- ✅ Set up the backend (Django) server
-- ✅ Set up the frontend (React) application
+- ✅ Start all services with one command (backend, frontend, database, Redis)
 - ✅ See EduLite running in your browser
 - ✅ Be ready to make your first contribution!
+
+---
 
 ## 📋 Before You Start
 
@@ -19,270 +21,537 @@ You need these programs installed:
 
 | Software | Version | Check if installed | Download |
 |----------|---------|-------------------|----------|
-| **Git** | Any recent | `git --version` | [Download](https://git-scm.com/downloads) |
-| **Python** | 3.8 or newer | `python --version` | [Download](https://python.org/downloads/) |
-| **Node.js** | LTS version | `node --version` | [Download](https://nodejs.org/) |
-| **pip** | Usually with Python | `pip --version` | Comes with Python |
-| **npm** | Comes with Node.js | `npm --version` | Comes with Node.js |
+| Git | Any recent | `git --version` | [Download](https://git-scm.com/) |
+| Docker | 20.10+ | `docker --version` | [Download](https://docs.docker.com/get-docker/) |
+| Docker Compose | 2.0+ | `docker compose version` | [Included with Docker Desktop](https://docs.docker.com/compose/install/) |
+| Make | Any recent | `make --version` | Usually pre-installed on Linux/Mac |
 
 ### Quick Check
 
 Open your terminal and run:
+
 ```bash
-git --version && python --version && node --version
+git --version && docker --version && docker compose version && make --version
 ```
 
-If all three show version numbers, you're ready! If not, install the missing software.
+If all four show version numbers, you're ready! If not, install the missing software.
+
+---
 
 ## 🏃 Let's Get Started!
 
 ### Step 1: Get the Code (2 minutes)
 
-1. **Fork the repository** (creates your own copy)
-   - Go to [github.com/ibrahim-sisar/EduLite](https://github.com/ibrahim-sisar/EduLite)
-   - Click the "Fork" button (top right)
-   - Wait for GitHub to create your copy
+#### Fork the repository (creates your own copy)
 
-2. **Clone to your computer**
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/EduLite.git
-   cd EduLite
-   ```
-   Replace `YOUR_USERNAME` with your GitHub username!
+1. Go to [github.com/ibrahim-sisar/EduLite](https://github.com/ibrahim-sisar/EduLite)
+2. Click the **"Fork"** button (top right)
+3. Wait for GitHub to create your copy
 
-3. **Check you're in the right place**
-   ```bash
-   ls
-   ```
-   You should see folders like `backend/`, `Frontend/`, and files like `README.md`
+#### Clone to your computer
 
-### Step 2: Set Up Backend (10 minutes)
-
-#### 2.1 Navigate to Backend
 ```bash
-cd backend
-```
-
-#### 2.2 Create Virtual Environment
-
-**What's this?** A virtual environment keeps EduLite's Python packages separate from your other projects.
-
-**Windows:**
-```bash
-python -m venv venv
-.\venv\Scripts\activate
-```
-
-**Mac/Linux:**
-```bash
-python -m venv venv
-source venv/bin/activate
-```
-
-**How to know it worked:** Your terminal prompt should now start with `(venv)`
-
-#### 2.3 Install Backend Dependencies
-```bash
-pip install -r requirements.txt
-```
-
-This installs all Python packages EduLite needs. It might take 2-5 minutes.
-
-#### 2.4 Navigate to Django Project
-```bash
+git clone https://github.com/YOUR_USERNAME/EduLite.git
 cd EduLite
 ```
 
-#### 2.5 Set Up Database
+**Replace `YOUR_USERNAME` with your GitHub username!**
+
+#### Check you're in the right place
+
 ```bash
-python manage.py migrate
+ls
 ```
 
-This creates the database tables EduLite needs to store data.
+You should see folders like `backend/`, `Frontend/`, `docker/` and files like `README.md`, `Makefile`
 
-#### 2.6 Create Admin User (Optional)
+---
+
+### Step 2: Start EduLite with Docker (10 minutes)
+
+This is where the magic happens! One command does everything.
+
+#### 2.1 Quick Start
+
 ```bash
-python manage.py createsuperuser
+make quickstart
 ```
 
-Follow the prompts to create an admin account. You can skip this for now!
+**What does this do?**
+- Creates a `.env` file with auto-generated secure secrets
+- Builds Docker images for backend and frontend
+- Starts 4 services:
+  - 🐍 Backend (Django + Daphne) on port 8000
+  - ⚛️ Frontend (React + Vite) on port 5173
+  - 🐘 PostgreSQL database on port 5433
+  - 📮 Redis (for WebSockets) on port 6380
+- Runs database migrations automatically
+- Collects static files
 
-#### 2.7 Start Backend Server
-```bash
-python manage.py runserver
+**First time?** This takes 5-10 minutes to download and build everything. Grab a coffee! ☕
+
+#### 2.2 Watch the Magic Happen
+
+You'll see output like:
+```
+✓ Creating .env file...
+✓ Building Docker images...
+✓ Starting services...
+✓ Running migrations...
+✓ Collecting static files...
+
+All services are up and running!
 ```
 
-**Success!** You should see:
-```
-Starting development server at http://127.0.0.1:8000/
-```
+---
 
-**Keep this terminal open!** The backend needs to keep running.
+### Step 3: See EduLite in Action! (1 minute)
 
-### Step 3: Set Up Frontend (10 minutes)
-
-**Open a new terminal window/tab** (keep backend running!)
-
-#### 3.1 Navigate to Frontend
-```bash
-cd EduLite  # Start from project root
-cd Frontend/EduLiteFrontend
-```
-
-#### 3.2 Install Frontend Dependencies
-```bash
-npm install
-```
-
-This downloads all JavaScript packages. Might take 3-5 minutes.
-
-#### 3.3 Start Frontend Server
-```bash
-npm run dev
-```
-
-**Success!** You should see something like:
-```
-LOCAL: http://localhost:5173/
-```
-
-### Step 4: See EduLite in Action! (1 minute)
-
-1. **Open your browser**
-2. **Go to** `http://localhost:5173/`
-3. **You should see** the EduLite homepage!
+1. Open your browser
+2. Go to **http://localhost:5173/**
+3. You should see the EduLite homepage!
 
 🎉 **Congratulations! EduLite is running on your computer!**
 
+---
+
 ## 🔍 Quick Checks
 
-### Both Servers Running?
+### All Services Running?
 
-You should have two terminal windows:
-- **Terminal 1**: Backend (Django) - Shows `Starting development server...`
-- **Terminal 2**: Frontend (React) - Shows `Local: http://localhost:5173/`
+Check service status:
 
-### Can You See?
+```bash
+make ps
+```
 
-- **Frontend**: Beautiful EduLite interface at `http://localhost:5173/`
-- **Backend API**: Raw API at `http://127.0.0.1:8000/api/`
-- **Admin Panel**: Django admin at `http://127.0.0.1:8000/admin/` (if you created superuser)
+You should see all 4 services with status "Up" and "healthy":
+
+```
+NAME               STATUS
+edulite-backend    Up 2 minutes (healthy)
+edulite-frontend   Up 2 minutes
+edulite-postgres   Up 2 minutes (healthy)
+edulite-redis      Up 2 minutes (healthy)
+```
+
+### Can You Access?
+
+- ✅ **Frontend:** Beautiful EduLite interface at http://localhost:5173/
+- ✅ **Backend API:** API root at http://localhost:8000/api/
+- ✅ **Health Check:** System status at http://localhost:8000/api/health/
+- ✅ **Admin Panel:** Django admin at http://localhost:8000/admin/ (after creating superuser)
+
+---
 
 ## 🚦 Common Issues & Quick Fixes
 
-### "Command not found" Errors
+### "Port already in use" Error
 
-| Error | Solution |
-|-------|----------|
-| `python: command not found` | Try `python3` instead of `python` |
-| `pip: command not found` | Try `pip3` or `python -m pip` |
-| `npm: command not found` | Reinstall Node.js from nodejs.org |
+**Problem:** Another service is using ports 8000, 5173, 5433, or 6380
 
-### Port Already in Use
+**Solution:**
 
-**Backend (port 8000):**
+1. **Find what's using the port** (example for port 8000):
+   ```bash
+   # On Linux/Mac
+   lsof -i :8000
+   
+   # On Windows
+   netstat -ano | findstr :8000
+   ```
+
+2. **Option A: Stop the conflicting service**
+   - If it's an old EduLite instance: `make down`
+   - If it's another service: stop that service or change its port
+
+3. **Option B: Change EduLite's ports** (recommended if you need both services)
+   
+   Create `docker/docker-compose.override.yml`:
+   ```yaml
+   services:
+     backend:
+       ports:
+         - "8001:8000"  # Change host port to 8001
+     
+     frontend:
+       ports:
+         - "5174:5173"  # Change host port to 5174
+     
+     postgres:
+       ports:
+         - "5434:5432"  # Change host port to 5434
+     
+     redis:
+       ports:
+         - "6381:6379"  # Change host port to 6381
+   ```
+   
+   Then restart:
+   ```bash
+   make down
+   make up
+   ```
+   
+   Access frontend at http://localhost:5174/ and backend at http://localhost:8001/
+
+### "Docker daemon not running"
+
+**Problem:** Docker isn't started
+
+**Solution:**
+- **Windows/Mac:** Start Docker Desktop
+- **Linux:** `sudo systemctl start docker`
+
+### Build Errors
+
+**Problem:** Docker build fails
+
+**Solution:**
 ```bash
-python manage.py runserver 8001
+# Clean everything and rebuild
+make clean
+make build
+make up
 ```
-Then backend runs at `http://127.0.0.1:8001/`
 
-**Frontend (port 5173):**
-Vite automatically finds next available port!
+### Permission Denied (Linux)
 
-### Installation Errors
+**Problem:** Docker requires sudo
 
-**Python packages fail:**
+**Solution:**
 ```bash
-pip install --upgrade pip
-pip install -r requirements.txt
+# Add your user to docker group (one-time setup)
+sudo usermod -aG docker $USER
+newgrp docker
+
+# Or use sudo with make
+sudo make quickstart
 ```
 
-**npm packages fail:**
+### Services Keep Restarting
+
+**Problem:** A service fails health checks
+
+**Solution:**
 ```bash
-npm cache clean --force
-npm install
+# Check logs to see what's wrong
+make logs
+
+# View specific service logs
+make logs-back      # Backend logs
+make logs-front     # Frontend logs
+make logs-db        # PostgreSQL logs
+make logs-redis     # Redis logs
 ```
 
-### Virtual Environment Not Activating
-
-**Windows:** Make sure you're in Command Prompt or PowerShell (not Git Bash)
-
-**Mac/Linux:** Make sure you use `source` not just `./`
+---
 
 ## 🎯 What's Next?
 
-### Now that EduLite is running:
+Now that EduLite is running:
 
-1. **Make your first contribution!**
-   - See [First-Contribution.md](Getting-Started-First-Contribution) - Fix a typo in 15 minutes!
+### 1. Create an Admin User
 
-2. **Explore the codebase:**
-   - Frontend code: `Frontend/EduLiteFrontend/src/`
-   - Backend code: `backend/EduLite/`
+```bash
+make createsuperuser
+```
 
-3. **Join the community:**
-   - [Discord](https://discord.gg/phXnxX2dD4) - Get help in real-time
-   - [GitHub Discussions](https://github.com/ibrahim-sisar/EduLite/discussions) - Share ideas
+Follow the prompts to create an admin account. Use this to access http://localhost:8000/admin/
 
-4. **Choose your path:**
-   - [Frontend Developer Guide](Getting-Started-Frontend) - React, UI/UX
-   - [Backend Developer Guide](Getting-Started-Backend) - Django, APIs
+### 2. Make Your First Contribution!
+
+- See **First-Contribution.md** - Fix a typo in 15 minutes!
+
+### 3. Explore the Codebase
+
+- **Frontend code:** `Frontend/EduLiteFrontend/src/`
+- **Backend code:** `backend/EduLite/`
+- **Docker setup:** `docker/`
+
+### 4. Join the Community
+
+- [Discord](https://discord.gg/phXnxX2dD4) - Get help in real-time
+- [GitHub Discussions](https://github.com/ibrahim-sisar/EduLite/discussions) - Share ideas
+
+### 5. Choose Your Path
+
+- **Frontend Developer Guide** - React, UI/UX
+- **Backend Developer Guide** - Django, APIs
+- **DevOps/Infrastructure** - Docker, CI/CD
+
+---
 
 ## 📝 Quick Reference
 
 ### Daily Development Commands
 
-**Start Backend:**
 ```bash
-cd backend/EduLite
-source venv/bin/activate  # or .\venv\Scripts\activate on Windows
-python manage.py runserver
+# Start all services
+make up
+
+# Stop all services
+make down
+
+# View logs (all services, live updates)
+make logs
+
+# Backend shell (Django)
+make shell
+
+# Frontend shell
+make shell-front
+
+# Run migrations
+make migrate
+
+# Create superuser
+make createsuperuser
+
+# Run backend tests
+make test
+
+# Run frontend tests
+make test-front
+
+# Rebuild containers
+make build
+
+# Rebuild from scratch (no cache)
+make rebuild
+
+# Clean everything (including volumes/data)
+make clean
 ```
 
-**Start Frontend:**
+### Useful Commands
+
 ```bash
-cd Frontend/EduLiteFrontend
-npm run dev
+# Check service status
+make ps
+
+# Restart all services
+make restart
+
+# View backend logs only
+make logs-back
+
+# View frontend logs only
+make logs-front
+
+# Access Django shell
+make shell
+
+# Access database shell
+make shell-db
 ```
 
-**Stop Servers:**
-Press `Ctrl+C` in each terminal
+### Hot Reload (Auto-Refresh)
 
-### Project Structure
-```
-EduLite/
-├── backend/           # Django backend
-│   ├── EduLite/      # Main Django project
-│   ├── users/        # User management
-│   └── requirements.txt
-├── Frontend/         # React frontend
-│   └── EduLiteFrontend/
-│       ├── src/      # React components
-│       └── package.json
-└── README.md         # Project overview
-```
+Both frontend and backend support hot reload:
 
-## 💡 Pro Tips
+- **Frontend:** Saves to `.jsx`/`.tsx` files auto-refresh browser
+- **Backend:** Saves to `.py` files auto-restart Django server
 
-1. **Use two terminal windows** - One for backend, one for frontend
-2. **Keep both servers running** while developing
-3. **Frontend auto-refreshes** when you save changes
-4. **Backend needs restart** for Python code changes (Ctrl+C, then run again)
-5. **Check Discord** if stuck - Someone's always happy to help!
-
-## 🆘 Still Stuck?
-
-**Don't worry! We've all been there.**
-
-1. **Take a screenshot** of your error
-2. **Join our [Discord](https://discord.gg/phXnxX2dD4)**
-3. **Post in #help channel**
-4. **Someone will help within minutes!**
-
-Remember: Every expert was once a beginner. Your questions help us improve documentation for the next person!
+Just edit and save - changes appear automatically! 🔥
 
 ---
 
-*Congratulations on taking your first step with EduLite! You're now part of a global community building education for everyone. Welcome aboard! 🎓*
+## 🏗️ Project Structure
+
+```
+EduLite/
+├── backend/              # Django backend
+│   ├── EduLite/         # Main Django project
+│   │   ├── settings.py  # Backend configuration
+│   │   ├── health.py    # Health check endpoint
+│   │   └── ...
+│   ├── users/           # User management
+│   ├── courses/         # Course management
+│   ├── chat/            # Real-time chat
+│   └── requirements.txt # Python dependencies
+├── Frontend/            # React frontend
+│   └── EduLiteFrontend/
+│       ├── src/         # React components
+│       │   ├── pages/   # Page components
+│       │   ├── components/ # Reusable components
+│       │   └── services/   # API services
+│       └── package.json # JavaScript dependencies
+├── docker/              # Docker configuration
+│   ├── docker-compose.yml        # Orchestrates all services
+│   ├── .env.example              # Environment template
+│   ├── backend/Dockerfile        # Backend image
+│   ├── frontend/Dockerfile       # Frontend image
+│   └── README.md                 # Detailed Docker docs
+├── Makefile             # Convenient commands
+└── README.md            # Project overview
+```
+
+---
+
+## 🔧 Development Workflow
+
+### Making Changes
+
+1. **Create a branch**
+   ```bash
+   git checkout -b your-name-feature-name
+   ```
+
+2. **Make your changes**
+   - Edit files in `backend/` or `Frontend/`
+   - Changes appear automatically (hot reload)
+
+3. **Test your changes**
+   ```bash
+   make test  # Run backend tests
+   ```
+
+4. **Commit and push**
+   ```bash
+   git add .
+   git commit -m "Description of changes"
+   git push origin your-name-feature-name
+   ```
+
+5. **Open a Pull Request**
+   - Go to your fork on GitHub
+   - Click "New Pull Request"
+   - We'll review it together!
+
+### Stopping Development
+
+When you're done for the day:
+
+```bash
+make down
+```
+
+This stops all containers but **keeps your data** (database, uploads, etc.)
+
+### Starting Again
+
+Next time you want to work:
+
+```bash
+make up
+```
+
+Everything starts up with your data intact!
+
+---
+
+## 💡 Pro Tips
+
+### 1. View Live Logs
+
+```bash
+make logs-follow
+```
+
+See what's happening in real-time. Press `Ctrl+C` to stop.
+
+### 2. Clean Database & Start Fresh
+
+```bash
+make clean  # Deletes ALL data including database
+make up
+make migrate
+make createsuperuser
+```
+
+⚠️ **Warning:** `make clean` deletes everything including your database!
+
+### 3. Access Container Shells
+
+```bash
+# Django shell (Python REPL with Django loaded)
+make shell
+
+# Bash in backend container (for advanced debugging)
+make shell
+# Note: 'make shell' opens bash in backend. For Django shell, use: python manage.py shell
+
+# Shell in frontend container
+make shell-front
+```
+
+### 4. Check Health Status
+
+```bash
+curl http://localhost:8000/api/health/ | python3 -m json.tool
+```
+
+Should return:
+```json
+{
+    "status": "healthy",
+    "service": "edulite-backend",
+    "checks": {
+        "database": "ok",
+        "redis": "ok"
+    }
+}
+```
+
+### 5. Customize Your Setup
+
+Create `docker/docker-compose.override.yml`:
+
+```yaml
+services:
+  backend:
+    environment:
+      DEBUG: "True"
+```
+
+See `docker/docker-compose.override.yml.example` for more examples.
+
+---
+
+## 🆘 Still Stuck?
+
+Don't worry! We've all been there.
+
+1. **Check the logs**
+   ```bash
+   make logs
+   ```
+
+2. **Read the detailed docs**
+   - `docker/README.md` - Comprehensive Docker documentation
+   - `backend/CODING_STANDARDS.md` - Backend coding standards
+
+3. **Ask for help**
+   - Take a screenshot of your error
+   - Join our [Discord](https://discord.gg/phXnxX2dD4)
+   - Post in `#help` channel
+   - Someone will help within minutes!
+
+4. **Search existing issues**
+   - Check [GitHub Issues](https://github.com/ibrahim-sisar/EduLite/issues)
+   - Someone might have had the same problem!
+
+**Remember:** Every expert was once a beginner. Your questions help us improve documentation for the next person!
+
+---
+
+## 🎓 Next Steps
+
+Congratulations on taking your first step with EduLite! You're now part of a global community building education for everyone.
+
+### Recommended Learning Path
+
+1. ✅ **You are here:** Got EduLite running
+2. 📖 Read **Vision & Mission** - Understand what we're building
+3. 🌟 Complete **First Contribution** - Make your first PR
+4. 🎨 Choose your track:
+   - **Frontend:** React, TypeScript, Tailwind CSS
+   - **Backend:** Django, REST APIs, WebSockets
+   - **DevOps:** Docker, CI/CD, Testing
+
+Welcome aboard! 🎓
+
+---
 
 > 💚 **The journey of a thousand miles begins with a single step. You just took yours!**
