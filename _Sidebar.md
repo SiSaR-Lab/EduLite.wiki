@@ -14,6 +14,7 @@
 ## Backend Development
 - [Code Standards for Backend](Development-Coding-Standards-Backend)
 - [Code Testing for Backend](Backend-Testing-Standards)
+- [Model Schema Graph](Model-Schema-Graph)
 
 ### CI/CD
 - [Backend Pre-commit Hooks guide](Backend-Pre‐commit-Hooks-Guide)
