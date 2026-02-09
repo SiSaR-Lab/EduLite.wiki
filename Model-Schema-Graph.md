@@ -1,6 +1,6 @@
 # Schema Graph
 
-EduLite includes [django-schema-graph](https://github.com/meshy/django-schema-graph)(https://github.com/meshy/django-schema-graph) as a development tool for visualizing how our models connect. It serves an interactive diagram at `/schema/` that reads directly from your models — so it's always up to date.
+EduLite includes [django-schema-graph](https://github.com/meshy/django-schema-graph) as a development tool for visualizing how our models connect. It serves an interactive diagram at `/schema/` that reads directly from your models — so it's always up to date.
 
 ## Quick Start
 
@@ -9,6 +9,8 @@ Once the backend is running locally, browse to:
 ```
 http://localhost:8000/schema/
 ```
+
+<img width="1068" height="911" alt="image" src="https://github.com/user-attachments/assets/8d12ac95-167f-43fa-825e-fb2305c67862" />
 
 That's it. You'll see a graph of every model in the project with lines showing their relationships.
 
@@ -61,4 +63,7 @@ class CustomSchemaView(Schema):
 **Models are missing**: The diagram reads from `INSTALLED_APPS`. If an app isn't installed, its models won't appear.
 
 **Too many Django internals showing**: Use the sidebar to toggle off `auth`, `contenttypes`, `sessions`, `admin`, etc. and focus on EduLite's own apps.
+
+<img width="382" height="554" alt="image" src="https://github.com/user-attachments/assets/9cfdcf50-fae3-42bd-8d96-abcc55d49acb" />
+
 
