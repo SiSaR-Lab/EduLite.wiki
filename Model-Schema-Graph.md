@@ -1,6 +1,6 @@
 # Schema Graph
 
-EduLite includes [[django-schema-graph](https://github.com/meshy/django-schema-graph)](https://github.com/meshy/django-schema-graph) as a development tool for visualizing how our models connect. It serves an interactive diagram at `/schema/` that reads directly from your models — so it's always up to date.
+EduLite includes [django-schema-graph](https://github.com/meshy/django-schema-graph)(https://github.com/meshy/django-schema-graph) as a development tool for visualizing how our models connect. It serves an interactive diagram at `/schema/` that reads directly from your models — so it's always up to date.
 
 ## Quick Start
 
