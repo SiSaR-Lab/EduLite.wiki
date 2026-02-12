@@ -1,8 +1,8 @@
-# 🎨 Frontend Coding Standards
+# Frontend Coding Standards
 
-> **Beautiful, accessible code that works on every device - from the latest iPhone to a 5-year-old Android phone on 2G**
+> **Beautiful, accessible code that works on every device — from the latest iPhone to a 5-year-old Android phone on 2G.**
 
-## 🎯 Why These Standards Matter
+## Why These Standards Matter
 
 Our frontend serves students globally, which means our code must:
 
@@ -15,198 +15,94 @@ Our frontend serves students globally, which means our code must:
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Project Structure](#project-structure)
 - [React Components](#react-components)
 - [TypeScript Guidelines](#typescript-guidelines)
+- [API Services & Data Fetching](#api-services--data-fetching)
 - [State Management](#state-management)
 - [Styling with Tailwind](#styling-with-tailwind)
-- [Performance](#performance)
 - [Accessibility](#accessibility)
 - [Internationalization](#internationalization)
 - [Testing](#testing)
 - [Code Quality](#code-quality)
+- [Related Pages](#related-pages)
 
 ---
 
-## 🏗️ Project Structure
+## Project Structure
 
 ### Directory Organization
 
 ```
-Frontend/EduLiteFrontend/
-├── src/
-│   ├── components/           # Reusable UI components
-│   │   ├── common/          # Shared components (Button, Input, etc.)
-│   │   ├── layout/          # Layout components (Header, Footer)
-│   │   └── features/        # Feature-specific components
-│   ├── pages/               # Page components (routes)
-│   ├── hooks/               # Custom React hooks
-│   ├── utils/               # Helper functions
-│   ├── services/            # API calls and external services
-│   ├── contexts/            # React Context providers
-│   ├── i18n/                # Translations
-│   │   └── locales/         # Language JSON files
-│   ├── assets/              # Images, fonts, static files
-│   ├── styles/              # Global styles (if any)
-│   ├── App.jsx              # Main app component
-│   └── main.jsx            # Entry point
-└── public/                  # Static public files
+Frontend/EduLiteFrontend/src/
+├── components/              # Reusable UI components
+│   ├── common/             # Shared components (Button, Input, modals, selects)
+│   ├── slideshow/          # Slideshow feature components
+│   │   └── editor/         # Slideshow editor components
+│   └── *.tsx/jsx           # Top-level shared components (Navbar, Footer, etc.)
+├── pages/                  # Page components (one per route)
+├── hooks/                  # Custom React hooks
+├── services/               # API clients (coursesApi, slideshowApi, tokenService, etc.)
+├── types/                  # TypeScript type definitions (*.types.ts)
+├── contexts/               # React Context providers (AuthContext)
+├── utils/                  # Helper functions (errorUtils, etc.)
+├── i18n/                   # Internationalization
+│   └── locales/            # Language JSON files (en.json, ar.json)
+├── test/                   # Test setup and utilities
+├── assets/                 # Images, fonts, static files
+├── App.jsx                 # Main app component
+└── main.jsx                # Entry point
 ```
 
 ### File Naming Conventions
 
-```javascript
-// Components: PascalCase
-UserProfile.jsx      // JavaScript component
-UserProfile.tsx      // TypeScript component
-StudyTimer.jsx
-NotificationBadge.tsx
+```
+# Components: PascalCase
+Button.tsx                   # TypeScript component (preferred for new files)
+Navbar.tsx
+BackToTopButton.jsx          # JavaScript component (still supported)
 
-// Hooks: camelCase with 'use' prefix
-useAuth.js           // JavaScript hook
-useAuth.ts           // TypeScript hook
-useFetch.ts
-useLocalStorage.ts
+# Hooks: camelCase with 'use' prefix
+useAuth.ts
+useCourses.ts
+useSlideLoader.ts
 
-// Utils: camelCase
-formatDate.js        // JavaScript utility
-formatDate.ts        // TypeScript utility
-validateEmail.ts
-calculateProgress.ts
+# Services: camelCase
+coursesApi.ts
+tokenService.ts
+slideshowApi.ts
 
-// Constants: SCREAMING_SNAKE_CASE
-API_ENDPOINTS.js     // JavaScript constants
-API_ENDPOINTS.ts     // TypeScript constants
-COLOR_SCHEMES.ts
-STUDY_STATUS.ts
+# Types: camelCase with .types.ts extension
+courses.types.ts
+slideshow.types.ts
+auth.types.ts
 
-// Types: PascalCase with .types.ts extension
-User.types.ts
-Course.types.ts
-Assignment.types.ts
+# Utils: camelCase
+errorUtils.ts
+
+# Tests: same name as source + .test.ts/.test.tsx in __tests__/ folder
+services/__tests__/coursesApi.test.ts
+hooks/__tests__/useCourses.test.ts
+components/common/__tests__/Button.test.tsx
 ```
 
 ---
 
-## ⚛️ React Components
-
-### Component Structure
-
-```jsx
-// components/common/Button.jsx
-
-import { forwardRef } from 'react';
-import { useTranslation } from 'react-i18next';
-import PropTypes from 'prop-types';
-
-/**
- * Reusable button component with multiple variants.
- * 
- * @example
- * <Button variant="primary" size="large" onClick={handleClick}>
- *   Submit Assignment
- * </Button>
- */
-const Button = forwardRef(({ 
-  children,
-  variant = 'primary',
-  size = 'medium',
-  disabled = false,
-  loading = false,
-  fullWidth = false,
-  onClick,
-  className = '',
-  ...props 
-}, ref) => {
-  const { t } = useTranslation();
-  
-  // Variant styles
-  const variants = {
-    primary: 'bg-blue-500 hover:bg-blue-600 text-white',
-    secondary: 'bg-gray-500 hover:bg-gray-600 text-white',
-    danger: 'bg-red-500 hover:bg-red-600 text-white',
-    ghost: 'bg-transparent hover:bg-gray-100 text-gray-700 dark:text-gray-300'
-  };
-  
-  // Size styles
-  const sizes = {
-    small: 'px-3 py-1 text-sm',
-    medium: 'px-4 py-2',
-    large: 'px-6 py-3 text-lg'
-  };
-  
-  return (
-    <button
-      ref={ref}
-      onClick={onClick}
-      disabled={disabled || loading}
-      className={`
-        ${variants[variant]}
-        ${sizes[size]}
-        ${fullWidth ? 'w-full' : ''}
-        ${disabled ? 'opacity-50 cursor-not-allowed' : ''}
-        rounded-lg font-medium transition-colors duration-200
-        focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500
-        ${className}
-      `}
-      {...props}
-    >
-      {loading ? (
-        <span className="flex items-center justify-center">
-          <svg className="animate-spin h-4 w-4 mr-2" viewBox="0 0 24 24">
-            <circle 
-              className="opacity-25" 
-              cx="12" cy="12" r="10" 
-              stroke="currentColor" 
-              strokeWidth="4"
-            />
-            <path 
-              className="opacity-75" 
-              fill="currentColor" 
-              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-            />
-          </svg>
-          {t('common.loading')}
-        </span>
-      ) : children}
-    </button>
-  );
-});
-
-Button.displayName = 'Button';
-
-Button.propTypes = {
-  children: PropTypes.node.isRequired,
-  variant: PropTypes.oneOf(['primary', 'secondary', 'danger', 'ghost']),
-  size: PropTypes.oneOf(['small', 'medium', 'large']),
-  disabled: PropTypes.bool,
-  loading: PropTypes.bool,
-  fullWidth: PropTypes.bool,
-  onClick: PropTypes.func,
-  className: PropTypes.string,
-};
-
-export default Button;
-```
+## React Components
 
 ### Component Best Practices
 
 #### 1. Keep Components Small and Focused
 
 ```jsx
-// ❌ BAD: Everything in one component
+// BAD: Everything in one component
 function UserDashboard() {
   // 500 lines of mixed concerns...
-  return (
-    <div>
-      {/* User info, notifications, courses, friends, settings... */}
-    </div>
-  );
 }
 
-// ✅ GOOD: Separated concerns
+// GOOD: Separated concerns
 function UserDashboard() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -219,357 +115,267 @@ function UserDashboard() {
 }
 ```
 
-#### 2. Use Custom Hooks for Logic
+#### 2. Extract Logic into Custom Hooks
 
 ```jsx
-// ❌ BAD: Logic mixed with UI
+// BAD: Logic mixed with UI
 function AssignmentList() {
   const [assignments, setAssignments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  
+
   useEffect(() => {
     fetch('/api/assignments')
       .then(res => res.json())
-      .then(data => {
-        setAssignments(data);
-        setLoading(false);
-      })
-      .catch(err => {
-        setError(err);
-        setLoading(false);
-      });
+      .then(data => { setAssignments(data); setLoading(false); })
+      .catch(err => { setError(err); setLoading(false); });
   }, []);
-  
-  // UI code...
+
+  // ... 200 lines of UI ...
 }
 
-// ✅ GOOD: Logic extracted to custom hook
+// GOOD: Logic extracted to custom hook
 function useAssignments() {
   const [assignments, setAssignments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  
+
   useEffect(() => {
     fetchAssignments()
       .then(setAssignments)
       .catch(setError)
       .finally(() => setLoading(false));
   }, []);
-  
+
   return { assignments, loading, error };
 }
 
 function AssignmentList() {
   const { assignments, loading, error } = useAssignments();
-  
-  // Clean UI code
+
   if (loading) return <LoadingSpinner />;
   if (error) return <ErrorMessage error={error} />;
-  
   return <AssignmentGrid assignments={assignments} />;
 }
 ```
 
-#### 3. Props Documentation
+#### 3. Use ForwardRef When Components Need Refs
 
-```jsx
-/**
- * StudyTimer component for tracking study sessions.
- * 
- * @param {Object} props
- * @param {number} props.initialTime - Starting time in seconds
- * @param {Function} props.onComplete - Callback when timer completes
- * @param {boolean} props.autoStart - Whether to start automatically
- * @param {string} props.className - Additional CSS classes
- * 
- * @example
- * <StudyTimer 
- *   initialTime={1800} 
- *   onComplete={() => alert('Break time!')}
- *   autoStart
- * />
- */
-function StudyTimer({ initialTime = 0, onComplete, autoStart = false, className }) {
-  // Component implementation
+```tsx
+import React, { ChangeEvent, InputHTMLAttributes } from "react";
+
+interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
+  name: string;
+  value: string;
+  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  label?: string;
+  error?: string;
 }
+
+const Input = React.forwardRef<HTMLInputElement, InputProps>(
+  ({ name, value, onChange, label, error, ...props }, ref) => {
+    return (
+      <div>
+        {label && <label htmlFor={name}>{label}</label>}
+        <input ref={ref} id={name} name={name} value={value} onChange={onChange} {...props} />
+        {error && <span className="error">{error}</span>}
+      </div>
+    );
+  }
+);
+
+Input.displayName = "Input";
+export default Input;
 ```
 
 ---
 
-## 🔷 TypeScript Guidelines
+## TypeScript Guidelines
 
-### Why TypeScript for EduLite
+We're gradually migrating from JSX to TypeScript. **New files should be `.tsx`/`.ts`.** Both `.jsx` and `.tsx` are supported.
 
-TypeScript helps us build reliable software for students in challenging environments:
+### Quick Rules
 
-- **Catch errors at build time** - Not when students are trying to submit assignments
-- **Better collaboration** - Types document how components work for our global team
-- **Safer refactoring** - Change code confidently without breaking features
-- **IDE support** - Autocomplete helps new contributors work faster
+- **No `any`** — use specific types or `unknown`
+- **Let TypeScript infer** when the type is obvious (`const name = 'Ahmed'` not `const name: string = 'Ahmed'`)
+- **Define interfaces** for component props, API responses, and state objects
+- **Use utility types** — `Partial<T>`, `Pick<T, K>`, `Omit<T, K>`
 
-### Migration Strategy
+### Component Props
 
-We're gradually migrating to TypeScript. Both `.jsx` and `.tsx` files are welcome:
-
-```typescript
-// tsconfig.json configuration
-{
-  "compilerOptions": {
-    "allowJs": true,        // JavaScript files still work
-    "strict": true,          // Catch more errors
-    "jsx": "react-jsx",      // React 17+ JSX transform
-    "target": "ES2020"       // Modern JavaScript features
-  }
-}
-```
-
-### Component Types
-
-#### JavaScript Component (PropTypes)
-```jsx
-// Button.jsx - Still valid and supported
-import PropTypes from 'prop-types';
-
-const Button = ({ children, onClick, type = 'primary' }) => {
-  return <button onClick={onClick}>{children}</button>;
-};
-
-Button.propTypes = {
-  children: PropTypes.node.isRequired,
-  onClick: PropTypes.func,
-  type: PropTypes.oneOf(['primary', 'secondary'])
-};
-```
-
-#### TypeScript Component (Type Interface)
 ```tsx
-// Button.tsx - Preferred for new components
-import React, { ReactNode, MouseEventHandler } from 'react';
-
 interface ButtonProps {
   children: ReactNode;
   onClick?: MouseEventHandler<HTMLButtonElement>;
-  type?: 'primary' | 'secondary';
+  type?: 'primary' | 'secondary' | 'danger';
+  size?: 'sm' | 'md' | 'lg';
+  disabled?: boolean;
+  className?: string;
 }
 
-const Button: React.FC<ButtonProps> = ({
-  children,
-  onClick,
-  type = 'primary'
-}) => {
-  return <button onClick={onClick}>{children}</button>;
+const Button: React.FC<ButtonProps> = ({ children, onClick, type = 'primary', ...props }) => {
+  return <button onClick={onClick} {...props}>{children}</button>;
 };
 ```
 
-### API Type Definitions
+### API Response Types
 
-Define types for backend responses to catch mismatches early:
+Define types in `src/types/` that mirror the backend serializers:
 
 ```typescript
-// types/api.types.ts
-export interface User {
-  id: number;
-  username: string;
-  email: string;
-  is_active: boolean;
-  created_at: string;  // ISO date string
-}
+// types/courses.types.ts
+export type CourseVisibility = "public" | "restricted" | "private";
+export type CourseRole = "teacher" | "student" | "assistant";
 
-export interface Course {
+export interface CourseListItem {
   id: number;
   title: string;
-  instructor: User;
-  students: number[];  // Array of user IDs
-  capacity: number;
+  outline: string | null;
+  visibility: CourseVisibility;
+  member_count: number;
+  // ...
 }
 
-export interface ApiResponse<T> {
-  data: T;
-  status: number;
-  message?: string;
+export interface CoursePaginatedResponse<T> {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  total_pages: number;
+  current_page: number;
+  page_size: number;
+  results: T[];
 }
 ```
 
-### Common Type Patterns
+### Custom Hooks
 
-#### State with TypeScript
 ```typescript
-// Simple state types
-const [count, setCount] = useState<number>(0);
-const [name, setName] = useState<string>('');
-const [students, setStudents] = useState<User[]>([]);
-
-// Complex state
-interface FormData {
-  username: string;
-  email: string;
-  password: string;
-  errors?: Record<string, string>;
-}
-
-const [formData, setFormData] = useState<FormData>({
-  username: '',
-  email: '',
-  password: ''
-});
-```
-
-#### Event Handlers
-```typescript
-// Form events
-const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
-  e.preventDefault();
-  // Handle submission
-};
-
-// Input changes
-const handleChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
-  const { name, value } = e.target;
-  setFormData(prev => ({ ...prev, [name]: value }));
-};
-```
-
-#### Custom Hooks
-```typescript
-// Custom hook with TypeScript
-function useApi<T>(url: string): {
-  data: T | null;
+function useCourses(params?: CourseListParams): {
+  courses: CoursePaginatedResponse<CourseListItem> | null;
   loading: boolean;
-  error: Error | null;
-} {
-  const [data, setData] = useState<T | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
-
-  useEffect(() => {
-    fetch(url)
-      .then(res => res.json())
-      .then(setData)
-      .catch(setError)
-      .finally(() => setLoading(false));
-  }, [url]);
-
-  return { data, loading, error };
+  error: string | null;
+  refetch: () => void;
 }
 ```
 
-### TypeScript Best Practices
-
-#### 1. Avoid 'any' Type
-```typescript
-// ❌ BAD: Loses type safety
-const data: any = fetchData();
-
-// ✅ GOOD: Use specific types or unknown
-const data: User = fetchData();
-// or
-const data: unknown = fetchData();
-```
-
-#### 2. Let TypeScript Infer When Possible
-```typescript
-// ❌ Unnecessary annotation
-const name: string = 'Ahmed';
-const count: number = 0;
-
-// ✅ Let TypeScript infer
-const name = 'Ahmed';  // TypeScript knows it's string
-const count = 0;        // TypeScript knows it's number
-```
-
-#### 3. Use Utility Types
-```typescript
-// Partial - make all properties optional
-type PartialUser = Partial<User>;
-
-// Pick - select specific properties
-type UserName = Pick<User, 'username' | 'email'>;
-
-// Omit - exclude properties
-type PublicUser = Omit<User, 'password'>;
-```
-
-#### 4. Type Guards for Runtime Safety
-```typescript
-// Check if value is a specific type
-function isUser(value: unknown): value is User {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'username' in value &&
-    'email' in value
-  );
-}
-
-// Usage
-const data = await fetchData();
-if (isUser(data)) {
-  console.log(data.username); // TypeScript knows data is User
-}
-```
-
-### Resources
-
-- [Frontend TypeScript Guide](/Frontend-TypeScript-Guide) - 30-minute tutorial
-- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
-- [React TypeScript Cheatsheet](https://react-typescript-cheatsheet.netlify.app/)
+For a full 30-minute TypeScript tutorial with migration guides and troubleshooting, see the [TypeScript Guide](Development-Frontend-Typescript-Guide).
 
 ---
 
-## 📊 State Management
+## API Services & Data Fetching
+
+### Layered Architecture
+
+We follow a strict layered pattern:
+
+```
+types/*.types.ts     →  TypeScript types mirroring backend serializers
+services/*Api.ts     →  API functions (axios calls + error handling)
+hooks/use*.ts        →  React hooks wrapping API functions (loading/error/refetch)
+pages/*.tsx          →  Page components consuming hooks
+```
+
+### API Service Pattern
+
+All API services follow the same pattern established in `slideshowApi.ts`:
+
+```typescript
+// services/coursesApi.ts
+import axios from "axios";
+import { getSafeErrorMessage } from "../utils/errorUtils";
+
+const API_BASE_URL = "http://localhost:8000/api";
+
+// Auth headers handled automatically by tokenService interceptors
+
+export const listCourses = async (
+  params?: CourseListParams
+): Promise<CoursePaginatedResponse<CourseListItem>> => {
+  try {
+    const response = await axios.get(`${API_BASE_URL}/courses/`, {
+      params,
+      timeout: 10000,
+    });
+    return response.data;
+  } catch (error) {
+    throw new Error(getSafeErrorMessage(error, "Failed to load courses"));
+  }
+};
+```
+
+**Key rules:**
+- Use the global `axios` instance (tokenService interceptors handle JWT auth automatically)
+- Use `getSafeErrorMessage()` from `errorUtils.ts` for all error handling — never expose raw backend errors to users
+- Timeout: `10000ms` for reads, `15000ms` for writes
+- Return types must match the backend serializer response shape exactly
+
+### Data Fetching Hook Pattern
+
+```typescript
+// hooks/useCourses.ts
+export function useCourses(params?: CourseListParams) {
+  const [courses, setCourses] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [fetchKey, setFetchKey] = useState(0);
+
+  const refetch = useCallback(() => setFetchKey(prev => prev + 1), []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const fetchData = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const data = await listCourses(params);
+        if (!cancelled) setCourses(data);
+      } catch (err) {
+        if (!cancelled) setError(err instanceof Error ? err.message : "Failed to load");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
+    fetchData();
+    return () => { cancelled = true; };
+  }, [/* deps */, fetchKey]);
+
+  return { courses, loading, error, refetch };
+}
+```
+
+**Key rules:**
+- Always use a `cancelled` flag to prevent state updates on unmounted components
+- Always return `{ data, loading, error, refetch }`
+- `refetch` uses a `fetchKey` counter pattern
+
+---
+
+## State Management
 
 ### Local State
 
-```jsx
-// Simple state for UI elements
-function SearchBar() {
-  const [query, setQuery] = useState('');
-  const [isOpen, setIsOpen] = useState(false);
-  
-  return (
-    <div className="relative">
-      <input
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        onFocus={() => setIsOpen(true)}
-      />
-      {isOpen && query && <SearchResults query={query} />}
-    </div>
-  );
-}
+Use `useState` for UI-local state:
+
+```typescript
+const [query, setQuery] = useState('');
+const [isOpen, setIsOpen] = useState(false);
 ```
 
 ### Context for Global State
 
-```jsx
-// contexts/AuthContext.jsx
-import { createContext, useContext, useState, useEffect } from 'react';
+Use React Context for app-wide state. See `AuthContext.tsx` for the canonical pattern:
 
+```tsx
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  
-  useEffect(() => {
-    // Check stored auth token
-    checkAuthStatus()
-      .then(setUser)
-      .finally(() => setLoading(false));
-  }, []);
-  
-  const login = async (credentials) => {
-    const user = await loginAPI(credentials);
-    setUser(user);
-    return user;
-  };
-  
-  const logout = () => {
-    logoutAPI();
-    setUser(null);
-  };
-  
+
+  // ... auth logic ...
+
   return (
     <AuthContext.Provider value={{ user, login, logout, loading }}>
       {children}
@@ -579,514 +385,253 @@ export function AuthProvider({ children }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within AuthProvider');
-  }
+  if (!context) throw new Error('useAuth must be used within AuthProvider');
   return context;
 }
 ```
 
 ---
 
-## 🎨 Styling with Tailwind
+## Styling with Tailwind
 
-### Component Styling Pattern
+### Key Rules
 
-```jsx
-// Use Tailwind classes with clear organization
-function Card({ children, variant = 'default' }) {
-  const baseStyles = `
-    rounded-lg p-6 transition-all duration-200
-    backdrop-blur-xl
-  `;
-  
-  const variants = {
-    default: `
-      bg-white/80 dark:bg-gray-800/80
-      border border-gray-200 dark:border-gray-700
-      shadow-sm hover:shadow-md
-    `,
-    elevated: `
-      bg-white dark:bg-gray-800
-      shadow-lg hover:shadow-xl
-      transform hover:-translate-y-0.5
-    `,
-    glass: `
-      bg-white/30 dark:bg-gray-800/30
-      border border-white/20 dark:border-gray-700/20
-      backdrop-blur-md
-    `
-  };
-  
-  return (
-    <div className={`${baseStyles} ${variants[variant]}`}>
-      {children}
-    </div>
-  );
-}
-```
+- **Mobile-first**: start with base styles, add `sm:`, `md:`, `lg:` breakpoints
+- **Always include dark mode**: every color class needs a `dark:` counterpart
+- **Use logical properties for RTL**: `ms-auto` / `me-auto` instead of `ml-auto` / `mr-auto`
 
 ### Responsive Design
 
 ```jsx
-// Mobile-first responsive design
-function CourseGrid({ courses }) {
-  return (
-    <div className="
-      grid gap-4
-      grid-cols-1           // Mobile: 1 column
-      sm:grid-cols-2        // Small: 2 columns
-      lg:grid-cols-3        // Large: 3 columns
-      xl:grid-cols-4        // Extra large: 4 columns
-    ">
-      {courses.map(course => (
-        <CourseCard key={course.id} course={course} />
-      ))}
-    </div>
-  );
-}
+<div className="
+  grid gap-4
+  grid-cols-1
+  sm:grid-cols-2
+  lg:grid-cols-3
+  xl:grid-cols-4
+">
+  {courses.map(course => <CourseCard key={course.id} course={course} />)}
+</div>
 ```
 
-### Dark Mode Support
+### Dark Mode
 
 ```jsx
-// Always include dark mode classes
-function StatusBadge({ status }) {
-  const statusStyles = {
-    online: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
-    offline: 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200',
-    studying: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
-  };
-  
-  return (
-    <span className={`
-      px-2 py-1 rounded-full text-xs font-medium
-      ${statusStyles[status]}
-    `}>
-      {status}
-    </span>
-  );
-}
-```
-
-### RTL Support
-
-```jsx
-// Use logical properties for RTL support
-function MessageBubble({ message, isOwn }) {
-  return (
-    <div className={`
-      flex ${isOwn ? 'justify-end' : 'justify-start'}
-    `}>
-      <div className={`
-        max-w-xs px-4 py-2 rounded-lg
-        ${isOwn 
-          ? 'bg-blue-500 text-white ms-auto' 
-          : 'bg-gray-200 dark:bg-gray-700 me-auto'
-        }
-      `}>
-        {message}
-      </div>
-    </div>
-  );
-}
+<span className="
+  px-2 py-1 rounded-full text-xs font-medium
+  bg-green-100 text-green-800
+  dark:bg-green-900 dark:text-green-200
+">
+  Online
+</span>
 ```
 
 ---
 
-## ♿ Accessibility
+## Accessibility
 
-### ARIA Labels and Roles
+### Key Rules
 
-```jsx
-// Proper ARIA attributes
-function Modal({ isOpen, onClose, title, children }) {
-  useEffect(() => {
-    if (isOpen) {
-      // Trap focus in modal
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [isOpen]);
-  
-  if (!isOpen) return null;
-  
-  return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center"
-    >
-      <div
-        className="absolute inset-0 bg-black/50"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-      
-      <div className="relative bg-white dark:bg-gray-800 rounded-lg p-6 max-w-md w-full">
-        <h2 id="modal-title" className="text-xl font-semibold mb-4">
-          {title}
-        </h2>
-        
-        <button
-          onClick={onClose}
-          aria-label="Close modal"
-          className="absolute top-4 right-4 p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded"
-        >
-          <span aria-hidden="true">×</span>
-        </button>
-        
-        {children}
-      </div>
-    </div>
-  );
-}
-```
-
-### Keyboard Navigation
+- **ARIA attributes**: `role`, `aria-label`, `aria-expanded`, `aria-modal` on interactive elements
+- **Keyboard navigation**: support `Escape`, `ArrowDown`, `ArrowUp`, `Enter` on dropdowns and modals
+- **Focus management**: trap focus in modals, auto-focus cancel button in confirmation dialogs
+- **Semantic HTML**: use `<button>` for actions, `<a>` for navigation, `<ul>`/`<li>` for lists
 
 ```jsx
-// Support keyboard navigation
-function Dropdown({ options, value, onChange }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [focusedIndex, setFocusedIndex] = useState(-1);
-  
-  const handleKeyDown = (e) => {
-    switch (e.key) {
-      case 'Escape':
-        setIsOpen(false);
-        break;
-        
-      case 'ArrowDown':
-        e.preventDefault();
-        if (!isOpen) {
-          setIsOpen(true);
-        } else {
-          setFocusedIndex(prev => 
-            prev < options.length - 1 ? prev + 1 : 0
-          );
-        }
-        break;
-        
-      case 'ArrowUp':
-        e.preventDefault();
-        setFocusedIndex(prev => 
-          prev > 0 ? prev - 1 : options.length - 1
-        );
-        break;
-        
-      case 'Enter':
-        e.preventDefault();
-        if (focusedIndex >= 0) {
-          onChange(options[focusedIndex]);
-          setIsOpen(false);
-        }
-        break;
-    }
-  };
-  
-  return (
-    <div className="relative" onKeyDown={handleKeyDown}>
-      <button
-        aria-haspopup="listbox"
-        aria-expanded={isOpen}
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-full px-4 py-2 text-left"
-      >
-        {value || 'Select option'}
-      </button>
-      
-      {isOpen && (
-        <ul
-          role="listbox"
-          className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg"
-        >
-          {options.map((option, index) => (
-            <li
-              key={option.value}
-              role="option"
-              aria-selected={option.value === value}
-              onClick={() => {
-                onChange(option);
-                setIsOpen(false);
-              }}
-              className={`
-                px-4 py-2 cursor-pointer
-                ${index === focusedIndex ? 'bg-blue-100 dark:bg-blue-900' : ''}
-                ${option.value === value ? 'font-semibold' : ''}
-              `}
-            >
-              {option.label}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
-```
-
-### Focus Management
-
-```jsx
-// Manage focus for accessibility
-function AlertDialog({ isOpen, onClose, onConfirm, message }) {
-  const cancelRef = useRef();
-  
-  useEffect(() => {
-    if (isOpen && cancelRef.current) {
-      cancelRef.current.focus();
-    }
-  }, [isOpen]);
-  
-  return (
-    <Dialog isOpen={isOpen} onClose={onClose}>
-      <p className="mb-4">{message}</p>
-      
-      <div className="flex gap-2 justify-end">
-        <Button
-          ref={cancelRef}
-          variant="ghost"
-          onClick={onClose}
-        >
-          Cancel
-        </Button>
-        <Button
-          variant="danger"
-          onClick={onConfirm}
-        >
-          Confirm
-        </Button>
-      </div>
-    </Dialog>
-  );
-}
+<div role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <h2 id="modal-title">Confirm Action</h2>
+  <button onClick={onClose} aria-label="Close modal">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
 ```
 
 ---
 
-## 🌍 Internationalization
+## Internationalization
 
-### Translation Setup
+All user-facing text must use translation keys via `react-i18next`:
 
 ```jsx
-// Always use translation keys
 import { useTranslation } from 'react-i18next';
 
 function WelcomeMessage({ userName }) {
-  const { t, i18n } = useTranslation();
-  
+  const { t } = useTranslation();
+
   return (
-    <div className="text-center">
-      <h1 className="text-2xl font-bold mb-2">
-        {t('welcome.title', { name: userName })}
-      </h1>
-      <p className="text-gray-600 dark:text-gray-400">
-        {t('welcome.subtitle')}
-      </p>
-      
-      <div className="mt-4">
-        <LanguageSwitcher currentLang={i18n.language} />
-      </div>
-    </div>
+    <h1>{t('welcome.title', { name: userName })}</h1>
   );
 }
 ```
 
-### Translation Files
+Translation files live in `src/i18n/locales/`:
 
 ```json
-// i18n/locales/en.json
+// en.json
 {
   "welcome": {
-    "title": "Welcome back, {{name}}!",
-    "subtitle": "Ready to continue learning?"
+    "title": "Welcome back, {{name}}!"
   },
   "common": {
     "loading": "Loading...",
     "error": "Something went wrong",
-    "retry": "Try again",
     "save": "Save",
     "cancel": "Cancel",
-    "delete": "Delete",
-    "edit": "Edit"
-  },
-  "validation": {
-    "required": "This field is required",
-    "email": "Please enter a valid email",
-    "minLength": "Must be at least {{min}} characters",
-    "maxLength": "Must be less than {{max}} characters"
+    "delete": "Delete"
   }
 }
 ```
 
-### Pluralization
-
-```jsx
-function NotificationCount({ count }) {
-  const { t } = useTranslation();
-  
-  return (
-    <span className="text-sm text-gray-600">
-      {t('notifications.count', { count })}
-    </span>
-  );
-}
-
-// In translation file:
-{
-  "notifications": {
-    "count_zero": "No notifications",
-    "count_one": "1 notification",
-    "count_other": "{{count}} notifications"
-  }
-}
-```
+**Never hardcode user-facing strings.** Always add both `en.json` and `ar.json` entries.
 
 ---
 
-## 🧪 Testing
+## Testing
 
-No Framework for Testing yet. Perhaps Vitest? TODO: Look into Vitest or Jest
+We use **Vitest** with **React Testing Library** for frontend testing.
+
+### Quick Start
+
+```bash
+npm run test           # Run all tests once
+npm run test:watch     # Watch mode (re-runs on file changes)
+npm run test:ui        # Interactive browser UI
+npm run test:coverage  # With coverage report
+```
+
+### Test Structure
+
+Tests live in `__tests__/` folders next to the code they test:
+
+```
+src/
+├── components/common/
+│   ├── Button.tsx
+│   └── __tests__/
+│       ├── Button.test.tsx
+│       └── Button.edge.test.tsx
+├── hooks/
+│   ├── useCourses.ts
+│   └── __tests__/
+│       └── useCourses.test.ts
+└── services/
+    ├── coursesApi.ts
+    └── __tests__/
+        └── coursesApi.test.ts
+```
+
+### What to Test
+
+| Layer | What to Test |
+|-------|-------------|
+| **Components** | Rendering, user interactions, conditional states, accessibility |
+| **API services** | Success responses, error handling, query parameters, HTTP error codes |
+| **Custom hooks** | Loading/error states, data fetching, refetch, cleanup on unmount |
+
+### Key Tools
+
+| Tool | Purpose |
+|------|---------|
+| `vitest` | Test runner (Jest-compatible API) |
+| `@testing-library/react` | Component rendering and DOM queries |
+| `@testing-library/user-event` | Realistic user interaction simulation |
+| `axios-mock-adapter` | HTTP request mocking for API service tests |
+| `renderWithProviders` | Custom render with Router/Auth/i18n contexts (`src/test/utils.tsx`) |
+
+### Before Every PR
+
+```bash
+npm run test          # All tests pass
+npm run type-check    # TypeScript compiles
+npm run lint          # No linting errors
+npx vite build        # Build succeeds
+```
+
+For the full testing guide with detailed patterns and examples, see [Code Testing for Frontend](Code-Testing-for-Frontend).
 
 ---
 
-## 📝 Code Quality
+## Code Quality
 
-### ESLint Configuration
+### ESLint
 
-```javascript
-// .eslintrc.js
-module.exports = {
-  extends: [
-    'eslint:recommended',
-    'plugin:react/recommended',
-    'plugin:react-hooks/recommended',
-    'plugin:jsx-a11y/recommended'
-  ],
-  rules: {
-    'react/prop-types': 'warn',
-    'react/jsx-uses-react': 'off',
-    'react/react-in-jsx-scope': 'off',
-    'jsx-a11y/anchor-is-valid': 'warn',
-    'no-console': ['warn', { allow: ['warn', 'error'] }],
-    'no-unused-vars': ['error', { argsIgnorePattern: '^_' }]
-  }
-};
-```
+We use the flat config format (`eslint.config.js`) with `react-hooks` and `react-refresh` plugins. Run `npm run lint` before every PR.
 
 ### Import Organization
 
-```jsx
-// Organize imports consistently
-
+```typescript
 // 1. React imports
 import { useState, useEffect, useCallback } from 'react';
 
 // 2. Third-party libraries
 import { useTranslation } from 'react-i18next';
-import { format } from 'date-fns';
 import axios from 'axios';
 
-// 3. Internal imports - absolute paths
+// 3. Internal imports — absolute paths
 import { useAuth } from '@/contexts/AuthContext';
-import { Button, Input, Card } from '@/components/common';
 
-// 4. Internal imports - relative paths
-import StudyTimer from './StudyTimer';
-import './styles.css';
+// 4. Internal imports — relative paths
+import { listCourses } from '../services/coursesApi';
+import type { CourseListItem } from '../types/courses.types';
 ```
 
-### Comments and Documentation
+### Comments
 
-```jsx
-// Good comments explain WHY, not WHAT
+Comments explain **why**, not what:
 
-// ❌ BAD: Increment counter
+```typescript
+// BAD
+counter++; // Increment counter
+
+// GOOD
+// Students on 2G often need 3-5 attempts due to packet loss
 counter++;
 
-// ✅ GOOD: Increment retry counter - users on 2G often need 
-// 3-5 attempts due to packet loss
-counter++;
-
-// ✅ GOOD: Complex business logic explanation
+// GOOD
 // Students in conflict zones might lose internet for days.
-// We keep their work in localStorage for 30 days instead 
-// of the default 7 to ensure they don't lose progress.
+// Keep their work in localStorage for 30 days instead of the default 7.
 const OFFLINE_CACHE_DURATION = 30 * 24 * 60 * 60 * 1000;
 ```
 
 ### Error Boundaries
 
+Wrap page-level components in error boundaries for graceful failure:
+
 ```jsx
-// Graceful error handling
-class ErrorBoundary extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = { hasError: false, error: null };
-  }
-  
-  static getDerivedStateFromError(error) {
-    return { hasError: true, error };
-  }
-  
-  componentDidCatch(error, errorInfo) {
-    // Log to error reporting service
-    console.error('ErrorBoundary caught:', error, errorInfo);
-  }
-  
-  render() {
-    if (this.state.hasError) {
-      return (
-        <div className="min-h-screen flex items-center justify-center">
-          <Card variant="elevated" className="max-w-md">
-            <h2 className="text-xl font-semibold mb-4">
-              Oops! Something went wrong
-            </h2>
-            <p className="text-gray-600 dark:text-gray-400 mb-4">
-              We're sorry for the inconvenience. Please try refreshing the page.
-            </p>
-            <Button onClick={() => window.location.reload()}>
-              Refresh Page
-            </Button>
-          </Card>
-        </div>
-      );
-    }
-    
-    return this.props.children;
-  }
-}
+// components/ErrorBoundary.jsx — already exists in the codebase
+<ErrorBoundary>
+  <App />
+</ErrorBoundary>
 ```
 
 ---
 
-## 🎯 Summary
+## Summary
 
-Following these standards ensures:
-
-1. **Performance** - Fast loading on slow networks
-2. **Accessibility** - Usable by everyone
-3. **Maintainability** - Easy for global team
-4. **Reliability** - Works in all conditions
-5. **User Experience** - Delightful to use
+1. **Performance** — fast loading on slow networks
+2. **Accessibility** — usable by everyone
+3. **Maintainability** — easy for our global volunteer team
+4. **Reliability** — works in all conditions
+5. **Type safety** — catch errors at build time, not in production
 
 ### Remember
 
-- **Component first** - Think in reusable pieces
-- **Performance matters** - Every KB counts on 2G
-- **Accessibility always** - No student left behind
-- **Test everything** - Students depend on us
-- **Document clearly** - Help the next contributor
+- **Components** — small, focused, separated concerns
+- **TypeScript** — preferred for all new files
+- **API layer** — types → services → hooks → pages
+- **Test everything** — students depend on us
+- **Accessibility always** — no student left behind
+
+---
+
+## Related Pages
+
+- [Code Testing for Frontend](Frontend-testing-standards) — Full testing guide with Vitest patterns, examples, and what to test
+- [TypeScript Guide](Development-Frontend-Typescript-Guide) — 30-minute TypeScript tutorial for EduLite contributors
+- [Foundational UI - Button, Input](Foundational-UI-Button-Input) — Component documentation
 
 ---
 
 *These standards evolve with our community. Suggest improvements via pull request!*
 
-> 💚 **Beautiful code isn't just about aesthetics - it's about creating interfaces that work for a student in rural Sudan on a 2G connection just as well as they work in a Toronto university. When we code with empathy, we code for everyone.**
+> Beautiful code isn't just about aesthetics — it's about creating interfaces that work for a student in rural Sudan on a 2G connection just as well as they work in a Toronto university. When we code with empathy, we code for everyone.
