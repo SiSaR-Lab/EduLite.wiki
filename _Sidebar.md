@@ -3,13 +3,14 @@
 - [🎯 Vision & Mission](Vision-Mission)
 - [📢 Announcements](Community-Announcements)
 
+### **Important:**
+- [🔀 Git Workflow](Development-Git-Workflow)
+
 ## 🚀 Getting Started
 - [⚡ Quick Start (15 min)](Getting-Started-Quick-Start)
 - [🌟 First Contribution](Getting-Started-First-Contribution)
 - [⚛️ Frontend Guide](Getting-Started-Frontend)
 - [🔧 Backend Guide](Getting-Started-Backend)
-### **Important:**
-- [🔀 Git Workflow](Development-Git-Workflow)
 
 ## Backend Development
 - [Code Standards for Backend](Development-Coding-Standards-Backend)
