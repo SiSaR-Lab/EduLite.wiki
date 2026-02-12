@@ -27,9 +27,19 @@ git push origin feat/123-your-feature
 ## Finding Work
 
 ### Where to Look
-- **GitHub Issues**: Browse [open issues](https://github.com/ibrahim-sisar/EduLite/issues), especially those labeled `good first issue`
+- **GitHub Issues**: Browse [[open issues](https://github.com/ibrahim-sisar/EduLite/issues)](https://github.com/ibrahim-sisar/EduLite/issues), especially those labeled `good first issue`
 - **Discord**: Check `#help-wanted` for urgent needs
 - **Discussions**: For broader feature proposals
+
+### Issue Templates
+
+When you click "New Issue" you'll see several templates:
+
+- **Newbie Backend / Newbie Frontend** — Guided templates with a task description, definition of done, skills you'll practice, files to look at, and testing tips. Start here if you're newer to the project.
+- **Senior Backend / Senior Frontend** — Structured templates with problem statement, requirements, architecture context, and testing requirements. For experienced contributors who need context, not hand-holding.
+- **Generic Issue** — For anything that doesn't fit the above (bugs, docs, infrastructure, ideas).
+
+All templates include a **Claiming This Task** section — check it before starting work.
 
 ### Claiming Issues
 1. Check if unassigned
@@ -96,21 +106,27 @@ Examples:
 
 ### PR Template
 
-```markdown
-## Description
-example: `Fixed typo: "lightweigt" → "lightweight" in project description.`
+Every PR auto-populates with our template. You must complete it — PRs that skip the template or leave checklist items unchecked will be sent back.
 
-## Type of Change
-- [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature
-- [ ] Documentation update
+The template includes:
 
-## Testing
-- [ ] Manually reviewed the change
-- [ ] Spell-checked surrounding text
+**Description** — What the PR does, with a `Closes #<issue-number>` link. Every PR must link to an issue.
 
-## Related Issues
-```
+**Mandatory Checklist** — All 8 items must be checked before merge:
+- Read and followed CONTRIBUTING.md
+- Linked the related issue
+- Branch is up to date with `main`
+- Tested changes locally
+- Added or updated tests
+- No new linting errors
+- Clear, descriptive commit messages
+- Updated documentation if applicable
+
+**What Changed** — Brief summary of changes and why files were touched.
+
+**How to Test** — Specific steps a reviewer can follow to verify your work.
+
+**Screenshots** — For frontend or UI changes, include before/after screenshots.
 
 ### PR Guidelines
 - **Keep PRs focused** - One feature/fix per PR
@@ -160,9 +176,9 @@ For detailed pre-commit configuration, see our [Backend Pre-commit Guide](Backen
 ```markdown
 # Suggesting improvement
 "Consider using `select_related` here to reduce database queries:
-```python
+
 users = User.objects.select_related('profile').all()
-```
+
 This changes from N+1 to 1 query."
 ```
 
@@ -180,15 +196,6 @@ git add resolved-file.js
 git commit -m "fix: resolve merge conflicts"
 git push origin your-branch
 ```
-
-## Working with META Issues
-
-META issues are large features broken into sub-tasks. When working on these:
-
-1. Read the entire META issue first
-2. Claim specific sub-tasks
-3. Coordinate with others on related tasks
-4. Update progress in the META issue
 
 ## Useful Commands
 
