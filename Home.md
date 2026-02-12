@@ -15,21 +15,15 @@ Welcome to the EduLite Community Wiki! This wiki serves as our single source of 
 ### Home & Welcome
 - [Project Vision & Mission](Vision-Mission) - Why EduLite exists and where we're heading
 - [Community Announcements](Community-Announcements) - Latest updates and important news
-- [Roadmap](Vision-Roadmap) - What we're building next
 
 ### Getting Started
 - [Your First 30 Minutes](Getting-Started-Quick-Start) - Get EduLite running locally
 - [Your First Contribution](Getting-Started-First-Contribution) - Step-by-step PR guide
 
-
-
 ### Development Guide
 - [Coding Standards Backend](Development-Coding-Standards-Backend) - Write consistent, quality code (Python/Django)
 - [Coding Standards Frontend](Development-Coding-Standards-Frontend) - Write consistent, quality code (JavaScript/React)
 - [Git Workflow](Development-Git-Workflow) - Branching and collaboration strategy
-
-### Community Values & Guidelines
-- [EduLite Core Values](Community-Values) - Fair, Open, and Free in action
 
 ## 🌟 About EduLite
 
