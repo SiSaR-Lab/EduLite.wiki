@@ -547,7 +547,7 @@ npm run lint          # No linting errors
 npx vite build        # Build succeeds
 ```
 
-For the full testing guide with detailed patterns and examples, see [Code Testing for Frontend](Code-Testing-for-Frontend).
+For the full testing guide with detailed patterns and examples, see [Code Testing for Frontend](Frontend-testing-standards).
 
 ---
 
