@@ -22,6 +22,7 @@
 
 ## Frontend Development
 - [Code Standards for Frontend](Development-Coding-Standards-Frontend)
+- [Code Testing for Frontend](Frontend-Testing-Standards)
 - [TypeScript Guide](Development-Frontend-Typescript-Guide)
 
 ### Components
